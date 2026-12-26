@@ -1,5 +1,7 @@
 # Atul Kankal — Portfolio
 
+**Live:** https://atulkankal.com
+
 Personal data analytics portfolio and protected `/admin` dashboard built to showcase projects, skills, experience, education, and contact inquiries.
 
 ## Tech Stack
