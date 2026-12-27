@@ -19,8 +19,8 @@ export const PROFILE_CONFIG: ProfileConfig = {
   phone: '+91-9322196837',
   availability: 'Open to Data Analyst & BI Roles',
   aboutParagraphs: [
-    'I am a 2026 mechanical engineering graduate (B.E., CGPA 8.0/10) moving into data analytics, with hands-on project experience across SQL, Python, Power BI, Tableau, and ETL workflows.',
-    'My approach focuses on building clean relational models, reconciling metrics between SQL and BI tools, and turning raw operational datasets into clear decisions.',
+    'Data Analyst with hands-on training and project experience in SQL, Python, Power BI, Tableau, and Advanced Excel. Skilled in data cleaning, exploratory data analysis, data modelling, ETL pipelines, KPI development, and interactive dashboard creation.',
+    'Experienced in analysing business datasets, identifying trends, performing data quality checks, and translating analytical findings into actionable business recommendations, with a strong foundation in statistics, hypothesis testing, and business intelligence.',
   ],
   goalsSummary:
     'Aiming to start in a Data Analyst or BI Developer role, build strong foundations in statistical modelling and automated data pipelines, and grow into Data Science and AI.',
@@ -53,10 +53,12 @@ export const PROFILE_CONFIG: ProfileConfig = {
       role: 'Data Analyst Trainee',
       organization: 'ExcelR Solutions',
       location: 'Pune',
-      period: 'From July 2026',
+      period: 'July 2026 – Present',
       highlights: [
-        'Completed structured training in SQL (MySQL), Excel, Python (Pandas), Power BI, Tableau, and DAX.',
-        'Built three end-to-end projects covering HR workforce & attrition analytics, telecom customer churn, and a MySQL-to-Parquet ETL migration.',
+        'Completed practical training in SQL (MySQL), Python, Advanced Excel, Power BI, Tableau, and DAX for business data analysis and reporting.',
+        'Performed data cleaning, transformation, exploratory data analysis, and data modelling across multiple business datasets.',
+        'Developed analytical dashboards and KPI reports through 3 end-to-end projects covering HR analytics, customer churn, and data migration.',
+        'Applied statistical techniques and data validation practices to identify trends, evaluate business performance, and improve reporting accuracy.',
       ],
     },
     {
@@ -78,42 +80,42 @@ export const PROFILE_CONFIG: ProfileConfig = {
     {
       title: 'SQL',
       description: 'Relational querying and data validation.',
-      skills: ['CTEs', 'Window Functions', 'Joins'],
+      skills: ['MySQL', 'Joins', 'CTEs', 'Subqueries', 'Window Functions', 'Aggregations', 'Data Quality Checks'],
     },
     {
       title: 'Python',
       description: 'Data cleaning, EDA, and visualization.',
-      skills: ['Pandas', 'NumPy', 'Matplotlib'],
+      skills: ['Pandas', 'NumPy', 'Matplotlib', 'Data Cleaning', 'Exploratory Data Analysis'],
     },
     {
       title: 'Power BI',
-      description: 'Interactive KPI dashboards and data prep.',
-      skills: ['DAX', 'Power Query'],
+      description: 'Interactive KPI dashboards and data modelling.',
+      skills: ['Power Query', 'DAX', 'Data Modelling', 'KPI Reporting', 'Interactive Dashboards'],
     },
     {
       title: 'Tableau',
       description: 'Visual analytics and executive reporting.',
-      skills: ['Tableau'],
+      skills: ['Calculated Fields', 'Parameters', 'Interactive Visualizations'],
     },
     {
       title: 'Advanced Excel',
-      description: 'Spreadsheet modelling and reconciliation.',
-      skills: ['Advanced Excel'],
-    },
-    {
-      title: 'Data modelling',
-      description: 'Dimensional warehouse design.',
-      skills: ['Star Schema', 'SCD Type 2'],
-    },
-    {
-      title: 'ETL',
-      description: 'Multi-layer data pipelines.',
-      skills: ['ETL'],
+      description: 'Spreadsheet modelling and analysis.',
+      skills: ['Pivot Tables', 'XLOOKUP', 'Power Query', 'Power Pivot'],
     },
     {
       title: 'Statistics',
       description: 'Experimentation and statistical inference.',
-      skills: ['Hypothesis Testing', 'A/B Testing'],
+      skills: ['Hypothesis Testing', 'A/B Testing', 'Correlation', 'Regression'],
+    },
+    {
+      title: 'Data Engineering',
+      description: 'Multi-layer pipelines and warehousing.',
+      skills: ['ETL Pipelines', 'Data Warehousing', 'Parquet', 'Bronze-Silver-Gold Architecture'],
+    },
+    {
+      title: 'Cloud',
+      description: 'Target Azure data platform architecture.',
+      skills: ['Microsoft Azure', 'Azure Data Lake Storage', 'Azure Data Factory', 'Databricks (target architecture)'],
     },
   ],
   education: [
@@ -121,9 +123,9 @@ export const PROFILE_CONFIG: ProfileConfig = {
       id: 'edu-be-mech',
       degree: 'B.E. Mechanical Engineering',
       institution: 'Anuradha College of Engineering and Technology, Chikhli',
-      period: '2022–2026',
+      period: 'June 2022 – May 2026',
       location: 'Chikhli',
-      highlights: ['CGPA: 8.0/10'],
+      highlights: ['CGPA: 8.0'],
     },
   ],
   certifications: [],
@@ -131,50 +133,50 @@ export const PROFILE_CONFIG: ProfileConfig = {
 
 export const RESUME_PROJECTS_SEED: ProjectFormInput[] = [
   {
-    title: 'HR Workforce & Attrition Analytics',
+    title: 'Legacy Data Migration to Azure Data Platform',
     description:
-      'Capstone project for Proxima Business Services covering an 18-table dataset, 2,299 employees, and 67 KPIs with SQL-to-BI match within ±0.1.',
+      'Developed a Python-based ETL pipeline to extract and transform data from 9 MySQL tables in the Olist e-commerce dataset into Bronze, Silver, and Gold Parquet layers with deduplication and validation checks. Designed a target Azure architecture incorporating Azure Data Lake Storage, Azure Data Factory, and Databricks (not deployed).',
     key_finding:
-      'Employees below 0.85 compa-ratio left at about twice the rate of those above 1.05.',
-    category: 'Business Intelligence',
-    technologies: ['MySQL', 'Excel', 'Tableau', 'Power BI', 'DAX'],
-    github_url: '',
-    live_url: '',
-    thumbnail_url: '',
-    screenshots: [],
-    completion_date: '2026-10-15',
-    sort_order: 0,
-    status: 'published',
-  },
-  {
-    title: 'Customer Churn Analysis',
-    description:
-      'Analysed 7,043 telecom customer records and built an interactive Power BI dashboard tracking a 26.5% churn rate.',
-    key_finding:
-      'Churn was higher among month-to-month, electronic check, fibre-optic, and low-tenure customers.',
-    category: 'Data Analytics',
-    technologies: ['Excel', 'Python', 'Power BI'],
-    github_url: 'https://github.com/AtulCoder09/customer-churn-analysis',
-    live_url: '',
-    thumbnail_url: '',
-    screenshots: [],
-    completion_date: '2026-09-15',
-    sort_order: 1,
-    status: 'published',
-  },
-  {
-    title: 'MySQL to Data Lake Migration',
-    description:
-      'Migrated 9 MySQL tables into bronze, silver, and gold Parquet layers producing 4 analytical datasets. Azure architecture designed, not deployed.',
-    key_finding:
-      'Organized 9 relational tables into bronze, silver, and gold Parquet layers with 4 analytical datasets.',
+      'Created 4 analytical datasets for order-item, monthly sales, product, and customer analysis across Bronze, Silver, and Gold Parquet layers.',
     category: 'ETL & Data Engineering',
     technologies: ['Python', 'MySQL', 'Pandas', 'Parquet'],
-    github_url: '',
+    github_url: 'https://github.com/AtulCoder09/olist-ecommerce-azure-data-platform',
     live_url: '',
     thumbnail_url: '',
     screenshots: [],
     completion_date: '2026-11-15',
+    sort_order: 0,
+    status: 'published',
+  },
+  {
+    title: 'HR Workforce & Attrition Analytics – Proxima Business Services',
+    description:
+      'Analysed an 18-table HR dataset containing 2,299 employees, 45K+ payroll and attendance records, and 10K+ candidate records. Designed a star/galaxy data model with SCD Type 2 for employee job and salary history and developed dashboards tracking headcount, attrition rate, compensation ratio, time-to-fill, offer acceptance, and eNPS.',
+    key_finding:
+      'Validated KPI calculations between SQL queries and BI dashboards, maintaining a variance within ±0.1.',
+    category: 'Business Intelligence',
+    technologies: ['MySQL', 'Excel', 'Tableau', 'Power BI', 'DAX'],
+    github_url: 'https://github.com/AtulCoder09/HR-Workforce-Attrition-Analytics',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '2026-10-15',
+    sort_order: 1,
+    status: 'published',
+  },
+  {
+    title: 'Customer Churn Analysis Dashboard',
+    description:
+      'Cleaned and transformed 7,043 telecom customer records using Python and Excel, identified an overall customer churn rate of 26.5%, and developed an interactive multi-page Power BI dashboard to visualize customer churn patterns and business KPIs.',
+    key_finding:
+      'Identified MTM contracts, electronic check payments, fibre-optic plans, and shorter customer tenure as key churn patterns.',
+    category: 'Data Analytics',
+    technologies: ['Excel', 'Python', 'Pandas', 'Power BI'],
+    github_url: 'https://github.com/AtulCoder09/Customer-Churn-Analysis-Telecom-Industry',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '2026-09-15',
     sort_order: 2,
     status: 'published',
   },
