@@ -1,5 +1,5 @@
 -- =============================================================================
--- Optional Seed: Atul Kankal's 3 Portfolio Projects
+-- Optional Seed: Atul Kankal's 6 Portfolio Projects
 -- Run this in Supabase SQL Editor AFTER running supabase/schema.sql if you want
 -- to pre-populate your database via SQL instead of the /admin import button.
 -- =============================================================================
@@ -30,7 +30,7 @@ values
     null,
     array[]::text[],
     '2026-11-15',
-    0,
+    2,
     'published'
   ),
   (
@@ -44,7 +44,7 @@ values
     null,
     array[]::text[],
     '2026-10-15',
-    1,
+    0,
     'published'
   ),
   (
@@ -58,6 +58,48 @@ values
     null,
     array[]::text[],
     '2026-09-15',
-    2,
+    1,
+    'published'
+  ),
+  (
+    'SolidGuard-AI',
+    'Industrial IoT project for real-time telemetry.',
+    null,
+    'IoT & AI',
+    array['Industrial IoT', 'Real-time Telemetry'],
+    'https://github.com/AtulCoder09/SolidGuard-AI',
+    null,
+    null,
+    array[]::text[],
+    null,
+    3,
+    'published'
+  ),
+  (
+    'IoT Air Quality Index (AQI) Monitoring System',
+    'ESP32-based Air Quality Index monitor built with FastAPI and Next.js.',
+    null,
+    'IoT & AI',
+    array['ESP32', 'FastAPI', 'Next.js'],
+    'https://github.com/AtulCoder09/IoT-AQI-Monitoring-System',
+    null,
+    null,
+    array[]::text[],
+    null,
+    4,
+    'published'
+  ),
+  (
+    'Stress Detection AI',
+    'Machine learning model for stress detection.',
+    null,
+    'IoT & AI',
+    array['Machine Learning', 'Python'],
+    'https://github.com/AtulCoder09/stress-detection-ai',
+    null,
+    null,
+    array[]::text[],
+    null,
+    5,
     'published'
   );

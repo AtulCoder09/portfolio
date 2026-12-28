@@ -42,29 +42,29 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-slate-800/90 bg-[#07090F]/85 backdrop-blur-md'
+          ? 'border-b border-slate-800/90 bg-[#0A0A0A]/85 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       {/* Thin scroll-progress bar */}
       <motion.div
         style={{ scaleX: scrollYProgress, transformOrigin: '0% 50%' }}
-        className="h-[2px] w-full bg-[#2F6BFF]"
+        className="h-[2px] w-full bg-[#8B5CF6]"
       />
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a
           href="#home"
-          className="group flex min-w-0 items-center gap-2.5 text-sm font-semibold text-[#F6F4EF]"
+          className="group flex min-w-0 items-center gap-2.5 text-sm font-semibold text-[#F5F5F5]"
         >
-          <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-slate-700 bg-[#0C101A] transition-colors group-hover:border-[#2F6BFF]">
+          <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-slate-700 bg-[#151515] transition-colors group-hover:border-[#8B5CF6]">
             <img
               src={profile.avatarUrl}
               alt={profile.fullName}
               className="h-full w-full object-cover object-top"
             />
           </span>
-          <span className="truncate font-semibold tracking-tight text-[#F6F4EF]">
+          <span className="truncate font-semibold tracking-tight text-[#F5F5F5]">
             {profile.fullName}
           </span>
         </a>
@@ -78,8 +78,8 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
                 href={item.href}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-[#0C101A] text-[#22D3EE]'
-                    : 'text-slate-300 hover:text-[#F6F4EF]'
+                    ? 'bg-[#151515] text-[#A78BFA]'
+                    : 'text-slate-300 hover:text-[#F5F5F5]'
                 }`}
               >
                 {item.label}
@@ -94,7 +94,7 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.18 }}
             href="#contact"
-            className="rounded-md bg-[#2F6BFF] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2458db]"
+            className="rounded-md bg-[#8B5CF6] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7C3AED]"
           >
             Contact
           </motion.a>
@@ -105,7 +105,7 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700 bg-[#0C101A] px-2.5 py-2 text-xs font-semibold text-[#F6F4EF] lg:hidden"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700 bg-[#151515] px-2.5 py-2 text-xs font-semibold text-[#F5F5F5] lg:hidden"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           <span>Menu</span>
@@ -113,7 +113,7 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-800 bg-[#07090F]/95 px-4 py-3.5 backdrop-blur-md lg:hidden">
+        <div className="border-t border-slate-800 bg-[#0A0A0A]/95 px-4 py-3.5 backdrop-blur-md lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const active = activeId === item.id;
@@ -124,8 +124,8 @@ export function Navbar({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-[#0C101A] text-[#22D3EE]'
-                      : 'text-slate-200 hover:bg-[#0C101A] hover:text-white'
+                      ? 'bg-[#151515] text-[#A78BFA]'
+                      : 'text-slate-200 hover:bg-[#151515] hover:text-white'
                   }`}
                 >
                   {item.label}

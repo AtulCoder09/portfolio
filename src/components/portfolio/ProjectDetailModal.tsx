@@ -49,28 +49,28 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           type="button"
           onClick={onClose}
           aria-label="Close project details"
-          className="absolute right-4 top-4 rounded-md border border-slate-800 bg-[#07090F] p-2 text-slate-300 transition-colors hover:border-[#2F6BFF] hover:text-white"
+          className="absolute right-4 top-4 rounded-md border border-slate-800 bg-[#0A0A0A] p-2 text-slate-300 transition-colors hover:border-[#8B5CF6] hover:text-white"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="pr-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded border border-slate-700 bg-[#07090F] px-2.5 py-1 font-mono text-xs text-cyan-300">
+            <span className="rounded border border-slate-700 bg-[#0A0A0A] px-2.5 py-1 font-mono text-xs text-violet-300">
               {project.category}
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-              <Calendar className="h-3.5 w-3.5 text-[#2F6BFF]" />
+              <Calendar className="h-3.5 w-3.5 text-[#8B5CF6]" />
               {formatDisplayDate(project.completion_date)}
             </span>
           </div>
 
-          <h3 className="mt-3 text-2xl font-bold text-[#F6F4EF] sm:text-3xl">{project.title}</h3>
+          <h3 className="mt-3 text-2xl font-bold text-[#F5F5F5] sm:text-3xl">{project.title}</h3>
         </div>
 
         {activeImage && (
           <div className="mt-6">
-            <div className="relative aspect-video overflow-hidden rounded-md border border-slate-800 bg-[#07090F]">
+            <div className="relative aspect-video overflow-hidden rounded-md border border-slate-800 bg-[#0A0A0A]">
               <img
                 src={activeImage}
                 alt={`${project.title} screenshot ${activeIndex + 1}`}
@@ -85,7 +85,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     onClick={() =>
                       setActiveIndex((prev) => (prev - 1 + gallery.length) % gallery.length)
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md border border-slate-700 bg-[#07090F]/85 p-2 text-white transition hover:border-[#2F6BFF]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md border border-slate-700 bg-[#0A0A0A]/85 p-2 text-white transition hover:border-[#8B5CF6]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -93,7 +93,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     type="button"
                     aria-label="Next screenshot"
                     onClick={() => setActiveIndex((prev) => (prev + 1) % gallery.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-slate-700 bg-[#07090F]/85 p-2 text-white transition hover:border-[#2F6BFF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-slate-700 bg-[#0A0A0A]/85 p-2 text-white transition hover:border-[#8B5CF6]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -110,7 +110,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     onClick={() => setActiveIndex(idx)}
                     className={`h-14 w-24 shrink-0 overflow-hidden rounded border transition ${
                       idx === activeIndex
-                        ? 'border-[#2F6BFF]'
+                        ? 'border-[#8B5CF6]'
                         : 'border-slate-800 opacity-60 hover:opacity-100'
                     }`}
                   >
@@ -132,8 +132,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         </div>
 
         {project.key_finding && (
-          <div className="mt-5 rounded-md border border-slate-800 bg-[#07090F] p-4">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#22D3EE]">
+          <div className="mt-5 rounded-md border border-slate-800 bg-[#0A0A0A] p-4">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]">
               Key Finding
             </h4>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-100">
@@ -151,7 +151,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded border border-slate-800 bg-[#07090F] px-3 py-1 font-mono text-xs text-slate-200"
+                  className="rounded border border-slate-800 bg-[#0A0A0A] px-3 py-1 font-mono text-xs text-slate-200"
                 >
                   {tech}
                 </span>
@@ -167,9 +167,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-[#07090F] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#2F6BFF]"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-[#0A0A0A] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#8B5CF6]"
               >
-                <GitHubIcon className="h-4 w-4 text-[#2F6BFF]" />
+                <GitHubIcon className="h-4 w-4 text-[#8B5CF6]" />
                 GitHub Repository
               </a>
             )}
@@ -178,7 +178,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 href={project.live_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#2F6BFF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2458db]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7C3AED]"
               >
                 <ExternalLink className="h-4 w-4" />
                 Live Project

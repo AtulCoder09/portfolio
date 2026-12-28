@@ -32,7 +32,7 @@ export function SectionItemControls({
         onClick={onMoveUp}
         aria-label="Move up"
         title="Move up"
-        className="rounded-md border border-slate-800 bg-[#07090F] p-1.5 text-slate-300 transition hover:border-[#2F6BFF] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+        className="rounded-md border border-slate-800 bg-[#0A0A0A] p-1.5 text-slate-300 transition hover:border-[#8B5CF6] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
       >
         <ArrowUp className="h-3.5 w-3.5" />
       </button>
@@ -42,7 +42,7 @@ export function SectionItemControls({
         onClick={onMoveDown}
         aria-label="Move down"
         title="Move down"
-        className="rounded-md border border-slate-800 bg-[#07090F] p-1.5 text-slate-300 transition hover:border-[#2F6BFF] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+        className="rounded-md border border-slate-800 bg-[#0A0A0A] p-1.5 text-slate-300 transition hover:border-[#8B5CF6] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
       >
         <ArrowDown className="h-3.5 w-3.5" />
       </button>
@@ -68,9 +68,9 @@ export function SectionItemControls({
         type="button"
         disabled={busy}
         onClick={onEdit}
-        className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-[#07090F] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#2F6BFF] hover:text-white"
+        className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-[#0A0A0A] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#8B5CF6] hover:text-white"
       >
-        <Pencil className="h-3 w-3 text-[#2F6BFF]" />
+        <Pencil className="h-3 w-3 text-[#8B5CF6]" />
         Edit
       </button>
       <button

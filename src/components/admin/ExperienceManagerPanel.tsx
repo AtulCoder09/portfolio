@@ -130,7 +130,7 @@ export function ExperienceManagerPanel({
     <div className="surface-card rounded-lg p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
-          <h2 className="text-lg font-bold text-[#F6F4EF]">Experience &amp; Training</h2>
+          <h2 className="text-lg font-bold text-[#F5F5F5]">Experience &amp; Training</h2>
           <p className="mt-1 text-xs text-slate-400">
             Create, edit, delete, reorder, and control Draft/Published visibility.
           </p>
@@ -139,7 +139,7 @@ export function ExperienceManagerPanel({
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-md bg-[#2F6BFF] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2458db]"
+          className="inline-flex items-center gap-2 rounded-md bg-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#7C3AED]"
         >
           <Plus className="h-4 w-4" />
           Add Experience
@@ -149,10 +149,10 @@ export function ExperienceManagerPanel({
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="mt-5 space-y-4 rounded-lg border border-slate-800 bg-[#07090F] p-5"
+          className="mt-5 space-y-4 rounded-lg border border-slate-800 bg-[#0A0A0A] p-5"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#F6F4EF]">
+            <h3 className="text-sm font-bold text-[#F5F5F5]">
               {editingId ? 'Edit Experience' : 'New Experience'}
             </h3>
             <button
@@ -175,7 +175,7 @@ export function ExperienceManagerPanel({
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Data Analyst Trainee"
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               />
             </div>
             <div>
@@ -187,7 +187,7 @@ export function ExperienceManagerPanel({
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
                 placeholder="ExcelR Solutions"
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               />
             </div>
             <div>
@@ -199,7 +199,7 @@ export function ExperienceManagerPanel({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Pune, Maharashtra"
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               />
             </div>
             <div>
@@ -211,7 +211,7 @@ export function ExperienceManagerPanel({
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
                 placeholder="July 2026 – Present"
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               />
             </div>
           </div>
@@ -226,7 +226,7 @@ export function ExperienceManagerPanel({
                 value={highlightsText}
                 onChange={(e) => setHighlightsText(e.target.value)}
                 placeholder="Delivered 3 end-to-end analytics projects..."
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               />
             </div>
             <div>
@@ -236,7 +236,7 @@ export function ExperienceManagerPanel({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as PublishStatus)}
-                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#111111] px-3.5 py-2 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
               >
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>
@@ -257,7 +257,7 @@ export function ExperienceManagerPanel({
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#2F6BFF] px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
             >
               {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {editingId ? 'Save Changes' : 'Add Experience'}
@@ -274,13 +274,13 @@ export function ExperienceManagerPanel({
             {error}
           </p>
         ) : items.length === 0 ? (
-          <div className="rounded-lg border border-slate-800 bg-[#07090F] p-8 text-center">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-8 text-center">
             <p className="text-sm text-slate-300">No experience entries in Supabase yet.</p>
             <button
               type="button"
               disabled={busy}
               onClick={handleImportDefaults}
-              className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-[#2F6BFF]/25"
+              className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-4 py-2 text-xs font-semibold text-violet-200 hover:bg-[#8B5CF6]/25"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Import Resume Experience
@@ -290,15 +290,15 @@ export function ExperienceManagerPanel({
           items.map((item, idx) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-lg border border-slate-800 bg-[#07090F] p-4 lg:flex-row lg:items-start"
+              className="flex flex-col justify-between gap-4 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 lg:flex-row lg:items-start"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-[#2F6BFF]">
+                  <span className="font-mono text-xs text-[#8B5CF6]">
                     #{String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="font-semibold text-[#F6F4EF]">{item.role}</h3>
-                  <span className="text-xs text-cyan-300">{item.organization}</span>
+                  <h3 className="font-semibold text-[#F5F5F5]">{item.role}</h3>
+                  <span className="text-xs text-violet-300">{item.organization}</span>
                   <span className="font-mono text-[11px] text-slate-400">({item.period})</span>
                 </div>
                 {item.highlights.length > 0 && (

@@ -8,8 +8,8 @@ export function AdminPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#07090F] text-slate-300">
-        <Loader2 className="h-8 w-8 animate-spin text-[#2F6BFF]" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0A0A0A] text-slate-300">
+        <Loader2 className="h-8 w-8 animate-spin text-[#8B5CF6]" />
         <p className="mt-3 font-mono text-xs uppercase tracking-wider">Verifying admin session...</p>
       </div>
     );

@@ -4,6 +4,8 @@ import { ExperienceEducationSection } from '../components/portfolio/ExperienceEd
 import { HeroSection } from '../components/portfolio/HeroSection';
 import { ProjectsSection } from '../components/portfolio/ProjectsSection';
 import { SkillsSection } from '../components/portfolio/SkillsSection';
+import { BackToTop } from '../components/ui/BackToTop';
+import { CursorGlow } from '../components/ui/CursorGlow';
 import { Footer } from '../components/ui/Footer';
 import { Navbar } from '../components/ui/Navbar';
 import {
@@ -41,7 +43,8 @@ export function PortfolioPage() {
       : profile.education;
 
   return (
-    <div className="bg-editorial-grid min-h-screen text-[#F6F4EF]">
+    <div className="bg-editorial-grid min-h-screen text-[#F5F5F5]">
+      <CursorGlow />
       <Navbar profile={profile} />
       <main>
         <HeroSection profile={profile} />
@@ -55,6 +58,7 @@ export function PortfolioPage() {
         <ContactSection profile={profile} />
       </main>
       <Footer profile={profile} />
+      <BackToTop />
     </div>
   );
 }

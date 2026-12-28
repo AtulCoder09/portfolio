@@ -255,7 +255,7 @@ export function ProjectFormModal({
                 className="mt-2 w-full rounded-xl border border-blue-500/25 bg-navy-950/85 px-4 py-2.5 text-sm text-white focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
               >
                 {PROJECT_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-[#081028] text-white">
+                  <option key={cat} value={cat} className="bg-[#0D0D0D] text-white">
                     {cat}
                   </option>
                 ))}

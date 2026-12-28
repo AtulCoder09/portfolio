@@ -43,6 +43,11 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
     });
   }, [resolvedProjects, searchQuery, selectedCategory]);
 
+  // Bento layout on large screens: first card is a full-width feature; if the last row
+  // would be incomplete, the final card stretches to fill it.
+  const showFeatured = selectedCategory === 'All' && !searchQuery.trim() && filteredProjects.length > 1;
+  const gridRemainder = showFeatured ? (filteredProjects.length - 1) % 3 : 0;
+
   return (
     <section id="projects" className="border-t border-slate-800/80 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -51,7 +56,7 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
             index="01"
             eyebrow="Projects"
             title="Selected Analytics & Engineering Work"
-            subtitle="End-to-end projects spanning SQL warehousing, Power BI & Tableau dashboards, and Python ETL pipelines."
+            subtitle="End-to-end work across SQL warehousing, Power BI & Tableau dashboards, Python ETL pipelines, and IoT & AI builds."
           />
 
           {/* Search & Category Filter Bar */}
@@ -65,10 +70,10 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
                       key={category}
                       type="button"
                       onClick={() => setSelectedCategory(category)}
-                      className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
+                      className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors ${
                         active
-                          ? 'bg-[#2F6BFF] text-white'
-                          : 'border border-slate-800 bg-[#0C101A] text-slate-300 hover:border-slate-600 hover:text-white'
+                          ? 'bg-[#8B5CF6] text-white'
+                          : 'border border-slate-800 bg-[#151515] text-slate-300 hover:border-slate-600 hover:text-white'
                       }`}
                     >
                       {category}
@@ -85,7 +90,7 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by title or tool..."
                   aria-label="Search projects"
-                  className="w-full rounded-md border border-slate-800 bg-[#0C101A] py-2 pl-9 pr-3 text-sm text-[#F6F4EF] placeholder-slate-400 focus:border-[#2F6BFF] focus:outline-none"
+                  className="w-full rounded-md border border-slate-800 bg-[#151515] py-2 pl-9 pr-3 text-sm text-[#F5F5F5] placeholder-slate-400 focus:border-[#8B5CF6] focus:outline-none"
                 />
               </div>
             </div>
@@ -108,7 +113,7 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
                   setSearchQuery('');
                   setSelectedCategory('All');
                 }}
-                className="mt-3 font-mono text-xs font-semibold text-[#22D3EE] hover:text-white"
+                className="mt-3 font-mono text-xs font-semibold text-[#A78BFA] hover:text-white"
               >
                 Reset filters
               </button>
@@ -120,6 +125,16 @@ export function ProjectsSection({ projects, loading, error }: ProjectsSectionPro
                   key={project.id}
                   project={project}
                   index={idx}
+                  featured={
+                    showFeatured &&
+                    (idx === 0 || (idx === filteredProjects.length - 1 && gridRemainder === 1))
+                  }
+                  wide={
+                    showFeatured &&
+                    idx === filteredProjects.length - 1 &&
+                    idx > 0 &&
+                    gridRemainder === 2
+                  }
                   onSelect={setSelectedProject}
                 />
               ))}

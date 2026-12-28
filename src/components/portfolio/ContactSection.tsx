@@ -89,25 +89,25 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Direct Details & Resume */}
             <div className="min-w-0 space-y-4 lg:col-span-5">
-              <div className="surface-card rounded-lg p-5">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#22D3EE]">
+              <div className="surface-card rounded-2xl p-5">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#A78BFA]">
                   Direct Contact
                 </p>
 
                 <div className="mt-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 rounded-md border border-slate-800 bg-[#07090F] p-3 text-sm">
+                  <div className="flex items-center justify-between gap-2 rounded-md border border-slate-800 bg-[#0A0A0A] p-3 text-sm">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="flex min-w-0 items-center gap-2.5 text-slate-200 transition-colors hover:text-[#22D3EE]"
+                      className="flex min-w-0 items-center gap-2.5 text-slate-200 transition-colors hover:text-[#A78BFA]"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                      <Mail className="h-4 w-4 shrink-0 text-[#8B5CF6]" />
                       <span className="truncate">{profile.email}</span>
                     </a>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-700 bg-[#0C101A] px-2 py-1 font-mono text-[11px] text-slate-200 transition hover:border-[#2F6BFF]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-700 bg-[#151515] px-2 py-1 font-mono text-[11px] text-slate-200 transition hover:border-[#8B5CF6]"
                     >
                       {copiedEmail ? (
                         <>
@@ -123,8 +123,8 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-2.5 rounded-md border border-slate-800 bg-[#07090F] p-3 text-sm text-slate-200">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#22D3EE]" />
+                  <div className="flex items-center gap-2.5 rounded-md border border-slate-800 bg-[#0A0A0A] p-3 text-sm text-slate-200">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                     <span>{profile.location}</span>
                   </div>
                 </div>
@@ -134,24 +134,24 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     href={profile.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-800 bg-[#07090F] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#2F6BFF] hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-800 bg-[#0A0A0A] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#8B5CF6] hover:text-white"
                   >
-                    <LinkedInIcon className="h-4 w-4 text-[#22D3EE]" />
+                    <LinkedInIcon className="h-4 w-4 text-[#A78BFA]" />
                     LinkedIn
                   </a>
                   <a
                     href={profile.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-800 bg-[#07090F] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#2F6BFF] hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-800 bg-[#0A0A0A] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#8B5CF6] hover:text-white"
                   >
-                    <GitHubIcon className="h-4 w-4 text-[#2F6BFF]" />
+                    <GitHubIcon className="h-4 w-4 text-[#8B5CF6]" />
                     GitHub
                   </a>
                 </div>
               </div>
 
-              <div className="surface-card rounded-lg p-5">
+              <div className="surface-card rounded-2xl p-5">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-300">
                   Resume
                 </p>
@@ -164,7 +164,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     whileTap={{ scale: 0.98 }}
                     href={profile.resumeUrl}
                     download="Atul-Kankal-Resume.pdf"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#2F6BFF] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2458db]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#7C3AED]"
                   >
                     <Download className="h-4 w-4" />
                     Download Resume
@@ -173,9 +173,9 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     href={profile.resumeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#07090F] px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#2F6BFF]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#0A0A0A] px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#8B5CF6]"
                   >
-                    <ExternalLink className="h-3.5 w-3.5 text-[#22D3EE]" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#A78BFA]" />
                     View
                   </a>
                 </div>
@@ -199,7 +199,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-[#F6F4EF] placeholder-slate-500 focus:border-[#2F6BFF] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
                     />
                     {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
                   </div>
@@ -217,7 +217,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-[#F6F4EF] placeholder-slate-500 focus:border-[#2F6BFF] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -238,7 +238,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Data Analyst Opportunity or Project Inquiry"
-                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-[#F6F4EF] placeholder-slate-500 focus:border-[#2F6BFF] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
                   />
                   {errors.subject && (
                     <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -258,7 +258,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell me about the role or analytics problem..."
-                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-[#F6F4EF] placeholder-slate-500 focus:border-[#2F6BFF] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -283,7 +283,7 @@ export function ContactSection({ profile = PROFILE_CONFIG }: { profile?: Profile
                   whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#2F6BFF] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2458db] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#8B5CF6] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7C3AED] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   <Send className="h-4 w-4" />
                   {submitting ? 'Sending...' : 'Send Message'}

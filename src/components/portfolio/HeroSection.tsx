@@ -94,12 +94,12 @@ function TypingRoles() {
   const text = prefersReduced ? TYPED_ROLES[0] : TYPED_ROLES[roleIdx].slice(0, charCount);
 
   return (
-    <span className="inline-flex min-h-[1.4em] items-center font-mono text-xs uppercase tracking-[0.14em] text-[#22D3EE]">
+    <span className="inline-flex min-h-[1.4em] items-center font-mono text-xs uppercase tracking-[0.14em] text-[#A78BFA]">
       <span>{text}</span>
       {!prefersReduced && (
         <span
           aria-hidden="true"
-          className="animate-caret ml-1 inline-block h-3.5 w-[2px] bg-[#22D3EE]"
+          className="animate-caret ml-1 inline-block h-3.5 w-[2px] bg-[#A78BFA]"
         />
       )}
     </span>
@@ -108,7 +108,8 @@ function TypingRoles() {
 
 export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileConfig }) {
   return (
-    <section id="home" className="relative pb-10 pt-8 sm:pb-14 sm:pt-12">
+    <section id="home" className="relative overflow-hidden pb-12 pt-10 sm:pb-16 sm:pt-14">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-[#8B5CF6]/15 blur-[110px]" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Hero Column */}
@@ -130,7 +131,7 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 text-4xl font-bold tracking-tight text-[#F6F4EF] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
+              className="text-gradient-violet mt-3 text-5xl font-bold tracking-tight sm:text-6xl lg:text-[5rem] lg:leading-[1.02]"
             >
               {profile.fullName}
             </motion.h1>
@@ -139,7 +140,7 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 font-mono text-xs text-[#22D3EE] sm:text-sm"
+              className="mt-2 font-mono text-xs text-[#A78BFA] sm:text-sm"
             >
               {profile.roleTitle}
             </motion.p>
@@ -148,7 +149,7 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-2xl text-xl font-semibold leading-snug text-[#F6F4EF] sm:text-2xl"
+              className="mt-5 max-w-2xl text-2xl font-semibold leading-snug text-[#F5F5F5] sm:text-3xl"
             >
               {profile.heroHeadline}
             </motion.p>
@@ -173,9 +174,9 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.18 }}
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-md bg-[#2F6BFF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2458db]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(139,92,246,0.7)] transition-colors hover:bg-[#7C3AED]"
               >
-                View Projects
+                Explore My Work
                 <ArrowRight className="h-4 w-4" />
               </motion.a>
 
@@ -186,10 +187,10 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-[#0C101A] px-5 py-2.5 text-sm font-semibold text-[#F6F4EF] transition-colors hover:border-[#2F6BFF]"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#151515] px-5 py-2.5 text-sm font-semibold text-[#F5F5F5] transition-colors hover:border-[#8B5CF6]"
               >
-                <FileText className="h-4 w-4 text-[#22D3EE]" />
-                Resume
+                <FileText className="h-4 w-4 text-[#A78BFA]" />
+                Download Resume
               </motion.a>
             </motion.div>
 
@@ -203,27 +204,28 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#22D3EE]"
+                className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#A78BFA]"
               >
-                <GitHubIcon className="h-3.5 w-3.5 text-[#2F6BFF]" />
+                <GitHubIcon className="h-3.5 w-3.5 text-[#8B5CF6]" />
                 github.com/AtulCoder09
               </a>
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#22D3EE]"
+                className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#A78BFA]"
               >
-                <LinkedInIcon className="h-3.5 w-3.5 text-[#22D3EE]" />
+                <LinkedInIcon className="h-3.5 w-3.5 text-[#A78BFA]" />
                 linkedin.com/in/atulkankal09
               </a>
             </motion.div>
           </div>
 
-          {/* Right 3 Result Cards */}
-          <div className="min-w-0 space-y-3 lg:col-span-5">
+          {/* Right: asymmetric bento of result tiles */}
+          <div className="grid min-w-0 grid-cols-2 gap-3 lg:col-span-5">
             {RESULT_CARDS.map((card, idx) => {
               const Icon = card.icon;
+              const large = idx === 0;
               return (
                 <motion.article
                   key={card.code}
@@ -234,29 +236,43 @@ export function HeroSection({ profile = PROFILE_CONFIG }: { profile?: ProfileCon
                     delay: 0.14 + idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  whileHover={{ y: -2 }}
-                  className="surface-card rounded-lg p-4 transition-colors hover:border-[#2F6BFF]/50"
+                  whileHover={{ y: -3 }}
+                  className={`surface-card rounded-2xl p-5 ${large ? 'col-span-2' : 'col-span-1'}`}
                 >
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-800 bg-[#07090F] text-[#22D3EE]">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <span className="font-mono text-[11px] text-[#2F6BFF]">
-                        RESULT // {card.code}
-                      </span>
-                      <h2 className="mt-0.5 text-base font-bold text-[#F6F4EF]">
-                        {card.prefix}
-                        <CountUpNumber target={card.countTarget} />
-                        {card.suffix}
-                      </h2>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{card.detail}</p>
-                      <p className="mt-2 font-mono text-[11px] text-[#22D3EE]">{card.tools}</p>
-                    </div>
-                  </div>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#0A0A0A] text-[#A78BFA]">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <p className="mt-4 font-mono text-[11px] text-[#8B5CF6]">RESULT // {card.code}</p>
+                  <h2
+                    className={`mt-1 font-bold leading-tight text-[#F5F5F5] ${
+                      large ? 'text-2xl sm:text-3xl' : 'text-base sm:text-lg'
+                    }`}
+                  >
+                    {card.prefix}
+                    <CountUpNumber target={card.countTarget} />
+                    {card.suffix}
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">{card.detail}</p>
+                  <p className="mt-3 font-mono text-[11px] text-[#A78BFA]">{card.tools}</p>
                 </motion.article>
               );
             })}
+
+            <motion.article
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -3 }}
+              className="surface-card col-span-2 flex items-center justify-between gap-4 rounded-2xl border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-5"
+            >
+              <div>
+                <p className="font-mono text-[11px] text-[#A78BFA]">RESULT // 04</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  SQL-to-BI KPI parity across priority metrics.
+                </p>
+              </div>
+              <p className="text-4xl font-bold text-[#F5F5F5]">&plusmn;0.1</p>
+            </motion.article>
           </div>
         </div>
       </div>

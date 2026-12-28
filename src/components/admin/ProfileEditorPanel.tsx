@@ -161,7 +161,7 @@ export function ProfileEditorPanel({
     <div className="surface-card rounded-lg p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
-          <h2 className="text-lg font-bold text-[#F6F4EF]">
+          <h2 className="text-lg font-bold text-[#F5F5F5]">
             About Text, Portraits &amp; Resume PDF
           </h2>
           <p className="mt-1 text-xs text-slate-400">
@@ -183,7 +183,7 @@ export function ProfileEditorPanel({
                   ? option === 'published'
                     ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                     : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                  : 'border-slate-800 bg-[#07090F] text-slate-400'
+                  : 'border-slate-800 bg-[#0A0A0A] text-slate-400'
               }`}
             >
               {option}
@@ -206,7 +206,7 @@ export function ProfileEditorPanel({
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
 
@@ -222,7 +222,7 @@ export function ProfileEditorPanel({
               type="text"
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
         </div>
@@ -240,7 +240,7 @@ export function ProfileEditorPanel({
               type="text"
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
 
@@ -256,7 +256,7 @@ export function ProfileEditorPanel({
               type="text"
               value={heroHeadline}
               onChange={(e) => setHeroHeadline(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
         </div>
@@ -273,7 +273,7 @@ export function ProfileEditorPanel({
             rows={2}
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
           />
         </div>
 
@@ -289,7 +289,7 @@ export function ProfileEditorPanel({
             rows={5}
             value={aboutText}
             onChange={(e) => setAboutText(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
           />
         </div>
 
@@ -305,15 +305,15 @@ export function ProfileEditorPanel({
             rows={2}
             value={goalsSummary}
             onChange={(e) => setGoalsSummary(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
           />
         </div>
 
         {/* Image & Resume PDF Uploads with Live Preview */}
         <div className="grid gap-5 lg:grid-cols-2">
           {/* Portrait Image Uploads */}
-          <div className="space-y-4 rounded-lg border border-slate-800 bg-[#07090F] p-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+          <div className="space-y-4 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
+            <p className="font-mono text-xs uppercase tracking-wider text-violet-300">
               Profile Photographs (Supabase Storage)
             </p>
 
@@ -332,11 +332,11 @@ export function ProfileEditorPanel({
                 </div>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#0B0F1A] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#2F6BFF]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#111111] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#8B5CF6]">
                 {uploadingAvatar ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Upload className="h-3.5 w-3.5 text-[#2F6BFF]" />
+                  <Upload className="h-3.5 w-3.5 text-[#8B5CF6]" />
                 )}
                 Upload
                 <input
@@ -364,11 +364,11 @@ export function ProfileEditorPanel({
                 </div>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#0B0F1A] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#2F6BFF]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#111111] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#8B5CF6]">
                 {uploadingAims ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Upload className="h-3.5 w-3.5 text-[#2F6BFF]" />
+                  <Upload className="h-3.5 w-3.5 text-[#8B5CF6]" />
                 )}
                 Upload
                 <input
@@ -383,15 +383,15 @@ export function ProfileEditorPanel({
           </div>
 
           {/* Resume PDF Upload & Live Preview */}
-          <div className="space-y-3 rounded-lg border border-slate-800 bg-[#07090F] p-4">
+          <div className="space-y-3 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-cyan-400" />
-                <p className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+                <FileText className="h-4 w-4 text-violet-400" />
+                <p className="font-mono text-xs uppercase tracking-wider text-violet-300">
                   Resume PDF (Storage + Preview)
                 </p>
               </div>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#2F6BFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2458db]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B5CF6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#7C3AED]">
                 {uploadingResume ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
@@ -414,14 +414,14 @@ export function ProfileEditorPanel({
                 value={resumeUrl}
                 onChange={(e) => setResumeUrl(e.target.value)}
                 aria-label="Resume PDF URL"
-                className="w-full rounded-md border border-slate-800 bg-[#0B0F1A] px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-[#2F6BFF] focus:outline-none"
+                className="w-full rounded-md border border-slate-800 bg-[#111111] px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-[#8B5CF6] focus:outline-none"
               />
               {resumeUrl && (
                 <a
                   href={resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-[#0B0F1A] px-2.5 py-1.5 text-xs text-cyan-300 hover:border-[#2F6BFF]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-[#111111] px-2.5 py-1.5 text-xs text-violet-300 hover:border-[#8B5CF6]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open
@@ -430,7 +430,7 @@ export function ProfileEditorPanel({
             </div>
 
             {resumeUrl && (
-              <div className="overflow-hidden rounded-md border border-slate-800 bg-[#0B0F1A]">
+              <div className="overflow-hidden rounded-md border border-slate-800 bg-[#111111]">
                 <iframe
                   src={resumeUrl}
                   title="Resume PDF Preview"
@@ -454,7 +454,7 @@ export function ProfileEditorPanel({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
 
@@ -470,7 +470,7 @@ export function ProfileEditorPanel({
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
 
@@ -486,7 +486,7 @@ export function ProfileEditorPanel({
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
         </div>
@@ -504,7 +504,7 @@ export function ProfileEditorPanel({
               type="url"
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
 
@@ -520,7 +520,7 @@ export function ProfileEditorPanel({
               type="url"
               value={linkedinUrl}
               onChange={(e) => setLinkedinUrl(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#07090F] px-4 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
             />
           </div>
         </div>
@@ -548,7 +548,7 @@ export function ProfileEditorPanel({
           <button
             type="submit"
             disabled={saving || uploadingAvatar || uploadingAims || uploadingResume}
-            className="inline-flex items-center gap-2 rounded-md bg-[#2F6BFF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2458db] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-md bg-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7C3AED] disabled:opacity-60"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             {saving ? 'Saving...' : 'Save Profile Changes'}

@@ -2,15 +2,39 @@
 
 @theme {
   --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ink-950: #07090f;
-  --color-ink-900: #0c101a;
-  --color-ink-850: #111726;
-  --color-electric: #2f6bff;
-  --color-cyan-signal: #22d3ee;
-  --color-warm-white: #f6f4ef;
+  /* Dark Luxury palette */
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #151515;
+  --color-ink-850: #1b1b1b;
+  --color-electric: #8b5cf6;
+  --color-cyan-signal: #a78bfa;
+  --color-warm-white: #f5f5f5;
+
+  /* Neutral greys replace Tailwind's blue-tinted slate scale */
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #0a0a0a;
+
+  /* Legacy admin classes: map navy and blue to charcoal and violet */
+  --color-navy-800: #1b1b1b;
+  --color-navy-900: #151515;
+  --color-navy-950: #0d0d0d;
+  --color-blue-200: #ddd6fe;
+  --color-blue-300: #c4b5fd;
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #8b5cf6;
+  --color-blue-600: #7c3aed;
 }
 
 @layer base {
@@ -21,14 +45,14 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #07090f;
-    color: #cbd5e1;
+    background-color: #0A0A0A;
+    color: #D4D4D8;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    color: #f6f4ef;
+    color: #F5F5F5;
   }
 
   ::-webkit-scrollbar {
@@ -37,16 +61,21 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #07090f;
+    background: #0A0A0A;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e2942;
+    background: #2A2A2A;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #2f6bff;
+    background: #8B5CF6;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
   }
 }
 
@@ -59,25 +88,40 @@
   }
 }
 
-/* Faint slow-moving grid + subtle radial accent at low opacity */
+/* Faint slow-moving grid + soft violet glow at low opacity */
 .bg-editorial-grid {
-  background-color: #07090f;
+  background-color: #0a0a0a;
   background-image:
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(47, 107, 255, 0.08), transparent),
-    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 70% 40% at 50% -8%, rgba(139, 92, 246, 0.14), transparent),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 64px 64px, 64px 64px;
   animation: gridDrift 28s linear infinite;
 }
 
+/* Bento card surfaces */
 .surface-card {
-  background-color: #0c101a;
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background-color: #151515;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 40%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 18px 40px -22px rgba(139, 92, 246, 0.55);
 }
 
 .surface-card-elevated {
-  background-color: #101624;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background-color: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.text-gradient-violet {
+  background: linear-gradient(120deg, #f5f5f5 20%, #a78bfa 70%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes caretBlink {
