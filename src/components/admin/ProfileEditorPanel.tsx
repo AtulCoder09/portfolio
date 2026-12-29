@@ -157,14 +157,17 @@ export function ProfileEditorPanel({
     }
   }
 
+  const inputClasses =
+    'mt-2 w-full rounded-xl border border-line bg-elevated px-4 py-2.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
   return (
-    <div className="surface-card rounded-lg p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+    <div className="bento-card p-6 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
-          <h2 className="text-lg font-bold text-[#F5F5F5]">
+          <h2 className="font-display text-lg font-bold text-ink">
             About Text, Portraits &amp; Resume PDF
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-muted">
             Persists to Supabase (<code className="font-mono">site_profile</code>) and Storage
             buckets (<code className="font-mono">project-media</code>,{' '}
             <code className="font-mono">resume-files</code>).
@@ -172,18 +175,20 @@ export function ProfileEditorPanel({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] uppercase text-slate-400">Visibility:</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            Visibility:
+          </span>
           {(['published', 'draft'] as const).map((option) => (
             <button
               key={option}
               type="button"
               onClick={() => setStatus(option)}
-              className={`rounded-md border px-3 py-1.5 font-mono text-xs capitalize transition ${
+              className={`rounded-xl border px-3 py-1.5 font-mono text-xs font-medium capitalize transition-colors ${
                 status === option
                   ? option === 'published'
-                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                    : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                  : 'border-slate-800 bg-[#0A0A0A] text-slate-400'
+                    ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : 'border-amber-500/45 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                  : 'border-line bg-elevated text-muted hover:text-ink'
               }`}
             >
               {option}
@@ -193,11 +198,11 @@ export function ProfileEditorPanel({
       </div>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="prof-name"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Full Name
             </label>
@@ -206,14 +211,14 @@ export function ProfileEditorPanel({
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-availability"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Availability Status
             </label>
@@ -222,16 +227,16 @@ export function ProfileEditorPanel({
               type="text"
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="prof-role"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Hero Subtitle / Role Line
             </label>
@@ -240,14 +245,14 @@ export function ProfileEditorPanel({
               type="text"
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-headline"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Hero Headline
             </label>
@@ -256,7 +261,7 @@ export function ProfileEditorPanel({
               type="text"
               value={heroHeadline}
               onChange={(e) => setHeroHeadline(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
         </div>
@@ -264,7 +269,7 @@ export function ProfileEditorPanel({
         <div>
           <label
             htmlFor="prof-tagline"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
           >
             Hero Introduction
           </label>
@@ -273,14 +278,14 @@ export function ProfileEditorPanel({
             rows={2}
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+            className={inputClasses}
           />
         </div>
 
         <div>
           <label
             htmlFor="prof-about"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
           >
             About Text (separate paragraphs with a blank line)
           </label>
@@ -289,14 +294,14 @@ export function ProfileEditorPanel({
             rows={5}
             value={aboutText}
             onChange={(e) => setAboutText(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+            className={inputClasses}
           />
         </div>
 
         <div>
           <label
             htmlFor="prof-goals"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
           >
             Goals Summary (2–3 short lines)
           </label>
@@ -305,40 +310,39 @@ export function ProfileEditorPanel({
             rows={2}
             value={goalsSummary}
             onChange={(e) => setGoalsSummary(e.target.value)}
-            className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+            className={inputClasses}
           />
         </div>
 
-        {/* Image & Resume PDF Uploads with Live Preview */}
-        <div className="grid gap-5 lg:grid-cols-2">
-          {/* Portrait Image Uploads */}
-          <div className="space-y-4 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-violet-300">
+        {/* Image & Resume PDF Uploads */}
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="space-y-4 rounded-xl border border-line bg-elevated p-4">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-text">
               Profile Photographs (Supabase Storage)
             </p>
 
             <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <img
                   src={avatarUrl}
                   alt="Primary portrait preview"
-                  className="h-14 w-14 rounded-md border border-slate-700 object-cover object-top"
+                  className="h-14 w-14 shrink-0 rounded-xl border border-line-strong object-cover object-top"
                 />
-                <div>
-                  <p className="text-xs font-semibold text-white">About / Navbar Photo</p>
-                  <p className="max-w-[180px] truncate font-mono text-[11px] text-slate-400">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-ink">Navbar Photo</p>
+                  <p className="max-w-[180px] truncate font-mono text-[11px] text-muted">
                     {avatarUrl}
                   </p>
                 </div>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#111111] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#8B5CF6]">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-card px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent/60 hover:text-accent-text">
                 {uploadingAvatar ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Upload className="h-3.5 w-3.5 text-[#8B5CF6]" />
+                  <Upload className="h-3.5 w-3.5 text-accent-text" />
                 )}
-                Upload
+                <span>Upload</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif"
@@ -349,28 +353,28 @@ export function ProfileEditorPanel({
               </label>
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-slate-800/80 pt-4">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+              <div className="flex min-w-0 items-center gap-3">
                 <img
                   src={aimsAvatarUrl}
-                  alt="Vision and aims portrait preview"
-                  className="h-14 w-14 rounded-md border border-slate-700 object-cover object-top"
+                  alt="About portrait preview"
+                  className="h-14 w-14 shrink-0 rounded-xl border border-line-strong object-cover object-top"
                 />
-                <div>
-                  <p className="text-xs font-semibold text-white">Vision &amp; Aims Photo</p>
-                  <p className="max-w-[180px] truncate font-mono text-[11px] text-slate-400">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-ink">About Photo</p>
+                  <p className="max-w-[180px] truncate font-mono text-[11px] text-muted">
                     {aimsAvatarUrl}
                   </p>
                 </div>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-[#111111] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#8B5CF6]">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-card px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent/60 hover:text-accent-text">
                 {uploadingAims ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Upload className="h-3.5 w-3.5 text-[#8B5CF6]" />
+                  <Upload className="h-3.5 w-3.5 text-accent-text" />
                 )}
-                Upload
+                <span>Upload</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif"
@@ -382,22 +386,21 @@ export function ProfileEditorPanel({
             </div>
           </div>
 
-          {/* Resume PDF Upload & Live Preview */}
-          <div className="space-y-3 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
+          <div className="space-y-3 rounded-xl border border-line bg-elevated p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-violet-400" />
-                <p className="font-mono text-xs uppercase tracking-wider text-violet-300">
+                <FileText className="h-4 w-4 text-accent-text" />
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-text">
                   Resume PDF (Storage + Preview)
                 </p>
               </div>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B5CF6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#7C3AED]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-accent-btn px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-accent-btn-hover">
                 {uploadingResume ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
                   <Upload className="h-3.5 w-3.5" />
                 )}
-                {uploadingResume ? 'Uploading...' : 'Upload PDF'}
+                <span>{uploadingResume ? 'Uploading...' : 'Upload PDF'}</span>
                 <input
                   type="file"
                   accept="application/pdf"
@@ -408,44 +411,40 @@ export function ProfileEditorPanel({
               </label>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
               <input
                 type="text"
                 value={resumeUrl}
                 onChange={(e) => setResumeUrl(e.target.value)}
                 aria-label="Resume PDF URL"
-                className="w-full rounded-md border border-slate-800 bg-[#111111] px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-[#8B5CF6] focus:outline-none"
+                className="w-full rounded-xl border border-line bg-card px-3 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none"
               />
-              {resumeUrl && (
+              {resumeUrl ? (
                 <a
                   href={resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-[#111111] px-2.5 py-1.5 text-xs text-violet-300 hover:border-[#8B5CF6]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-line-strong bg-card px-3 py-2 text-xs font-medium text-accent-text transition-colors hover:border-accent/60"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  Open
+                  <span>Open</span>
                 </a>
-              )}
+              ) : null}
             </div>
 
-            {resumeUrl && (
-              <div className="overflow-hidden rounded-md border border-slate-800 bg-[#111111]">
-                <iframe
-                  src={resumeUrl}
-                  title="Resume PDF Preview"
-                  className="h-44 w-full"
-                />
+            {resumeUrl ? (
+              <div className="overflow-hidden rounded-xl border border-line bg-card">
+                <iframe src={resumeUrl} title="Resume PDF Preview" className="h-44 w-full" />
               </div>
-            )}
+            ) : null}
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label
               htmlFor="prof-email"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Public Email
             </label>
@@ -454,14 +453,14 @@ export function ProfileEditorPanel({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-phone"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Phone
             </label>
@@ -470,14 +469,14 @@ export function ProfileEditorPanel({
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-location"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               Location
             </label>
@@ -486,16 +485,16 @@ export function ProfileEditorPanel({
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="prof-github"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               GitHub URL
             </label>
@@ -504,14 +503,14 @@ export function ProfileEditorPanel({
               type="url"
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-linkedin"
-              className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
             >
               LinkedIn URL
             </label>
@@ -520,38 +519,47 @@ export function ProfileEditorPanel({
               type="url"
               value={linkedinUrl}
               onChange={(e) => setLinkedinUrl(e.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-800 bg-[#0A0A0A] px-4 py-2.5 text-sm text-white focus:border-[#8B5CF6] focus:outline-none"
+              className={inputClasses}
             />
           </div>
         </div>
 
-        {uploadError && (
-          <div className="rounded-md border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        {uploadError ? (
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-800 dark:text-rose-200"
+          >
             {uploadError}
           </div>
-        )}
+        ) : null}
 
-        {error && (
-          <div className="rounded-md border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        {error ? (
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-800 dark:text-rose-200"
+          >
             {error}
           </div>
-        )}
+        ) : null}
 
-        {saved && (
-          <div className="flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+        {saved ? (
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-800 dark:text-emerald-200"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>Profile, media, and visibility saved to Supabase.</span>
           </div>
-        )}
+        ) : null}
 
-        <div className="flex justify-end border-t border-slate-800/80 pt-5">
+        <div className="flex justify-end border-t border-line pt-6">
           <button
             type="submit"
             disabled={saving || uploadingAvatar || uploadingAims || uploadingResume}
-            className="inline-flex items-center gap-2 rounded-md bg-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7C3AED] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-accent-btn px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-btn-hover disabled:opacity-60"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-            {saving ? 'Saving...' : 'Save Profile Changes'}
+            <span>{saving ? 'Saving...' : 'Save Profile Changes'}</span>
           </button>
         </div>
       </form>

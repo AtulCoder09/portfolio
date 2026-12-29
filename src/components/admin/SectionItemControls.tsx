@@ -25,14 +25,14 @@ export function SectionItemControls({
   onDelete,
 }: SectionItemControlsProps) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex shrink-0 flex-wrap items-center gap-2">
       <button
         type="button"
         disabled={busy || index === 0}
         onClick={onMoveUp}
         aria-label="Move up"
         title="Move up"
-        className="rounded-md border border-slate-800 bg-[#0A0A0A] p-1.5 text-slate-300 transition hover:border-[#8B5CF6] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+        className="rounded-lg border border-line bg-card p-1.5 text-ink-body transition-colors hover:border-accent/60 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-35"
       >
         <ArrowUp className="h-3.5 w-3.5" />
       </button>
@@ -42,7 +42,7 @@ export function SectionItemControls({
         onClick={onMoveDown}
         aria-label="Move down"
         title="Move down"
-        className="rounded-md border border-slate-800 bg-[#0A0A0A] p-1.5 text-slate-300 transition hover:border-[#8B5CF6] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+        className="rounded-lg border border-line bg-card p-1.5 text-ink-body transition-colors hover:border-accent/60 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-35"
       >
         <ArrowDown className="h-3.5 w-3.5" />
       </button>
@@ -51,10 +51,10 @@ export function SectionItemControls({
         disabled={busy}
         onClick={onToggleStatus}
         title="Toggle Draft / Published"
-        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50 ${
           status === 'published'
-            ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-            : 'border-amber-500/35 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
+            ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'
+            : 'border-amber-500/35 bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-300'
         }`}
       >
         {status === 'published' ? (
@@ -68,20 +68,20 @@ export function SectionItemControls({
         type="button"
         disabled={busy}
         onClick={onEdit}
-        className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-[#0A0A0A] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#8B5CF6] hover:text-white"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent-text disabled:opacity-50"
       >
-        <Pencil className="h-3 w-3 text-[#8B5CF6]" />
-        Edit
+        <Pencil className="h-3 w-3 text-accent-text" />
+        <span>Edit</span>
       </button>
       <button
         type="button"
         disabled={busy}
         onClick={onDelete}
         aria-label="Delete item"
-        className="inline-flex items-center gap-1 rounded-md border border-rose-500/25 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/20 disabled:opacity-50 dark:text-rose-300"
       >
         <Trash2 className="h-3 w-3" />
-        Delete
+        <span>Delete</span>
       </button>
     </div>
   );
