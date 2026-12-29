@@ -15,7 +15,7 @@ export function App() {
         <BrowserRouter>
           <Suspense
             fallback={
-              <div className="flex min-h-screen items-center justify-center bg-[#0A0A0A] font-mono text-xs text-slate-300">
+              <div className="flex min-h-screen items-center justify-center bg-canvas font-mono text-xs text-muted">
                 Loading...
               </div>
             }
