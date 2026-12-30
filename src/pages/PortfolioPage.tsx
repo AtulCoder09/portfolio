@@ -4,6 +4,7 @@ import { AboutSection } from '../components/portfolio/AboutSection';
 import { ContactSection } from '../components/portfolio/ContactSection';
 import { ExperienceEducationSection } from '../components/portfolio/ExperienceEducationSection';
 import { HeroSection } from '../components/portfolio/HeroSection';
+import { PortfolioChatbot } from '../components/portfolio/PortfolioChatbot';
 import { ProjectsSection } from '../components/portfolio/ProjectsSection';
 import { SkillsSection } from '../components/portfolio/SkillsSection';
 import { TechMarquee } from '../components/portfolio/TechMarquee';
@@ -22,6 +23,7 @@ import {
 import { useProjects } from '../hooks/useProjects';
 import { useSiteProfile } from '../hooks/useSiteProfile';
 import { useTheme } from '../hooks/useTheme';
+import { FALLBACK_PROJECTS } from '../config/profile';
 import { isSupabaseConfigured } from '../lib/supabase';
 
 const SECTION_DOTS: SectionDotItem[] = [
@@ -77,6 +79,9 @@ export function PortfolioPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const resolvedProjects =
+    isSupabaseConfigured && !error && projects.length > 0 ? projects : FALLBACK_PROJECTS;
 
   const resolvedSkills =
     isSupabaseConfigured && skillCategories.items.length > 0
@@ -136,6 +141,15 @@ export function PortfolioPage() {
 
       <SectionDots sections={SECTION_DOTS} />
       <BackToTop />
+
+      <PortfolioChatbot
+        profile={profile}
+        projects={resolvedProjects}
+        skillGroups={resolvedSkills}
+        experiences={resolvedExperiences}
+        educationList={resolvedEducation}
+        onCopyEmail={handleCopyEmail}
+      />
 
       <CommandPalette
         open={paletteOpen}
