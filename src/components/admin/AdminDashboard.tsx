@@ -10,7 +10,6 @@ import {
   EyeOff,
   FolderGit2,
   GraduationCap,
-  Layers,
   LogOut,
   Mail,
   Pencil,
@@ -313,9 +312,14 @@ export function AdminDashboard({ isDark, onToggleTheme }: AdminDashboardProps) {
       <header className="sticky top-0 z-30 border-b border-line bg-[var(--bg-nav)] backdrop-blur-xl">
         <div className="container-luxury flex flex-wrap items-center justify-between gap-4 py-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-accent/10 text-accent-text">
-              <Layers className="h-5 w-5" />
-            </div>
+            <img
+              src={profile.avatarUrl}
+              alt={profile.fullName}
+              width={40}
+              height={40}
+              decoding="async"
+              className="h-10 w-10 shrink-0 rounded-full border border-accent/45 bg-elevated object-cover object-top"
+            />
             <div className="min-w-0">
               <h1 className="truncate font-display text-lg font-bold text-ink">
                 Portfolio Admin
