@@ -4,14 +4,12 @@ import {
   ArrowDown,
   ArrowUp,
   Briefcase,
-  CheckCircle2,
   Code2,
   ExternalLink,
   Eye,
   EyeOff,
   FolderGit2,
   GraduationCap,
-  Layers,
   LogOut,
   Mail,
   Pencil,
@@ -34,6 +32,8 @@ import { supabase } from '../../lib/supabase';
 import { formatDisplayDate } from '../../lib/validation';
 import type { ContactMessage, Project, ProjectFormInput } from '../../types/portfolio';
 import { GitHubIcon } from '../ui/BrandIcons';
+import { ThemeToggle } from '../ui/ThemeToggle';
+import { Toast, type ToastMessage } from '../ui/Toast';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
 import { EducationManagerPanel } from './EducationManagerPanel';
 import { ExperienceManagerPanel } from './ExperienceManagerPanel';
@@ -44,7 +44,20 @@ import { SkillsManagerPanel } from './SkillsManagerPanel';
 
 type AdminTab = 'projects' | 'skills' | 'experience' | 'education' | 'profile' | 'messages';
 
-export function AdminDashboard() {
+interface PendingDelete {
+  title: string;
+  itemName: string;
+  description: string;
+  confirmLabel: string;
+  onConfirm: () => Promise<void>;
+}
+
+interface AdminDashboardProps {
+  isDark: boolean;
+  onToggleTheme: () => void;
+}
+
+export function AdminDashboard({ isDark, onToggleTheme }: AdminDashboardProps) {
   const { user, signOut } = useAuth();
   const {
     projects,
@@ -71,22 +84,19 @@ export function AdminDashboard() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
-  const [projectToDelete, setProjectToDelete] = useState<Project | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [importingSeed, setImportingSeed] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [messagesLoading, setMessagesLoading] = useState(true);
   const [messagesError, setMessagesError] = useState<string | null>(null);
 
-  const showToast = useCallback((message: string) => {
-    setToast(message);
-    window.setTimeout(() => {
-      setToast((current) => (current === message ? null : current));
-    }, 3500);
+  const showToast = useCallback((message: string, tone: 'success' | 'error' = 'success') => {
+    setToast({ id: Date.now(), message, tone });
   }, []);
 
   const fetchMessages = useCallback(async () => {
@@ -184,7 +194,7 @@ export function AdminDashboard() {
           : `"${updated.title}" moved to drafts.`,
       );
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Status update failed.');
+      showToast(err instanceof Error ? err.message : 'Status update failed.', 'error');
     } finally {
       setTogglingId(null);
     }
@@ -195,34 +205,41 @@ export function AdminDashboard() {
       await reorderProject(id, direction);
       showToast('Project display order updated.');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not reorder project.');
+      showToast(err instanceof Error ? err.message : 'Could not reorder project.', 'error');
     }
   }
 
+  function requestDelete(config: PendingDelete) {
+    setDeleteError(null);
+    setPendingDelete(config);
+  }
+
   async function handleConfirmDelete() {
-    if (!projectToDelete) return;
+    if (!pendingDelete) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await deleteProject(projectToDelete);
-      showToast(`Deleted "${projectToDelete.title}".`);
-      setProjectToDelete(null);
+      await pendingDelete.onConfirm();
+      setPendingDelete(null);
     } catch (err) {
-      setDeleteError(err instanceof Error ? err.message : 'Failed to delete project.');
+      setDeleteError(err instanceof Error ? err.message : 'Delete operation failed.');
     } finally {
       setDeleting(false);
     }
   }
 
-  async function handleImportResumeProjects() {
+  async function handleImportSeedProjects() {
     setImportingSeed(true);
     try {
       for (const [idx, seed] of RESUME_PROJECTS_SEED.entries()) {
         await createProject({ ...seed, sort_order: idx });
       }
-      showToast('Imported your 3 resume projects into Supabase!');
+      showToast(`Imported ${RESUME_PROJECTS_SEED.length} portfolio projects into Supabase.`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to import resume projects.');
+      showToast(
+        err instanceof Error ? err.message : 'Failed to import starter projects.',
+        'error',
+      );
     } finally {
       setImportingSeed(false);
     }
@@ -235,204 +252,274 @@ export function AdminDashboard() {
       .update({ is_read: !msg.is_read })
       .eq('id', msg.id);
 
-    if (!updateError) {
-      setMessages((prev) =>
-        prev.map((m) => (m.id === msg.id ? { ...m, is_read: !msg.is_read } : m)),
-      );
+    if (updateError) {
+      showToast(updateError.message || 'Could not update message status.', 'error');
+      return;
     }
+
+    setMessages((prev) =>
+      prev.map((m) => (m.id === msg.id ? { ...m, is_read: !msg.is_read } : m)),
+    );
   }
 
-  async function handleDeleteMessage(id: string) {
-    if (!supabase) return;
-    const { error: deleteErr } = await supabase.from('contact_messages').delete().eq('id', id);
-
-    if (!deleteErr) {
-      setMessages((prev) => prev.filter((m) => m.id !== id));
-      showToast('Message deleted.');
-    }
+  async function handleDeleteMessage(msg: ContactMessage) {
+    requestDelete({
+      title: 'Delete Message',
+      itemName: msg.subject,
+      description: `This permanently deletes the message from ${msg.name}.`,
+      confirmLabel: 'Delete Message',
+      onConfirm: async () => {
+        if (!supabase) throw new Error('Supabase is not configured.');
+        const { error: deleteErr } = await supabase
+          .from('contact_messages')
+          .delete()
+          .eq('id', msg.id);
+        if (deleteErr) throw new Error(deleteErr.message);
+        setMessages((prev) => prev.filter((m) => m.id !== msg.id));
+        showToast('Message deleted.');
+      },
+    });
   }
 
   const canReorderProjects =
     statusFilter === 'all' && categoryFilter === 'All' && !searchQuery.trim();
 
+  const tabs = [
+    { id: 'projects' as const, label: `Projects (${projects.length})`, icon: FolderGit2 },
+    { id: 'skills' as const, label: `Skills (${skillCategories.items.length})`, icon: Code2 },
+    {
+      id: 'experience' as const,
+      label: `Experience (${experiences.items.length})`,
+      icon: Briefcase,
+    },
+    {
+      id: 'education' as const,
+      label: `Education (${educationList.items.length})`,
+      icon: GraduationCap,
+    },
+    { id: 'profile' as const, label: 'About & Media', icon: UserCog },
+    { id: 'messages' as const, label: 'Inbox', icon: Mail },
+  ];
+
   return (
-    <div className="bg-editorial-grid min-h-screen pb-16 text-[#F6F4EF]">
+    <div className="bg-editorial-grid relative min-h-screen pb-16 text-ink-body">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[360px] bg-[radial-gradient(ellipse_70%_58%_at_50%_-10%,var(--radial-glow),transparent_72%)]"
+      />
+
       {/* Top Admin Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#07090F]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-800 bg-[#0B0F1A] text-[#2F6BFF]">
-              <Layers className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-[#F6F4EF]">Portfolio Admin Dashboard</h1>
-              <p className="font-mono text-[11px] text-slate-400">
+      <header className="sticky top-0 z-30 border-b border-line bg-[var(--bg-nav)] backdrop-blur-xl">
+        <div className="container-luxury flex flex-wrap items-center justify-between gap-4 py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <img
+              src={profile.avatarUrl}
+              alt={profile.fullName}
+              width={40}
+              height={40}
+              decoding="async"
+              className="h-10 w-10 shrink-0 rounded-full border border-accent/45 bg-elevated object-cover object-top"
+            />
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-lg font-bold text-ink">
+                Portfolio Admin
+              </h1>
+              <p className="truncate font-mono text-[11px] text-muted">
                 Signed in as {user?.email}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-800 bg-[#0B0F1A] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-[#2F6BFF] hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-card px-3.5 text-xs font-semibold text-ink transition-colors hover:border-accent/60 hover:text-accent-text"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-cyan-400" />
-              Public Portfolio
+              <ExternalLink className="h-3.5 w-3.5 text-accent-text" />
+              <span className="hidden sm:inline">Public Portfolio</span>
+              <span className="sm:hidden">Site</span>
             </Link>
             <button
               type="button"
               onClick={() => signOut()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/20"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500/20 dark:text-rose-200"
             >
               <LogOut className="h-3.5 w-3.5" />
-              Logout
+              <span>Logout</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-        {toast && (
-          <div className="mb-6 flex items-center gap-2.5 rounded-md border border-emerald-500/35 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-            <span>{toast}</span>
-          </div>
-        )}
-
-        {/* Stats Cards */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="surface-card rounded-lg p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <main className="container-luxury relative z-10 pt-8">
+        {/* Stats Bento Row */}
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="bento-card p-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
               Total Projects
             </p>
-            <p className="mt-2 text-3xl font-bold text-[#F6F4EF]">{stats.total}</p>
+            <p className="mt-2 font-display text-3xl font-bold text-ink">{stats.total}</p>
           </div>
-          <div className="surface-card rounded-lg p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300/80">
+          <div className="bento-card p-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">
               Published
             </p>
-            <p className="mt-2 text-3xl font-bold text-emerald-300">{stats.published}</p>
+            <p className="mt-2 font-display text-3xl font-bold text-emerald-700 dark:text-emerald-300">
+              {stats.published}
+            </p>
           </div>
-          <div className="surface-card rounded-lg p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300/80">
+          <div className="bento-card p-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-700 dark:text-amber-300">
               Drafts
             </p>
-            <p className="mt-2 text-3xl font-bold text-amber-300">{stats.drafts}</p>
+            <p className="mt-2 font-display text-3xl font-bold text-amber-700 dark:text-amber-300">
+              {stats.drafts}
+            </p>
           </div>
-          <div className="surface-card rounded-lg p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-300/80">
+          <div className="bento-card p-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-text">
               Unread Messages
             </p>
-            <p className="mt-2 text-3xl font-bold text-cyan-300">{stats.unreadMessages}</p>
+            <p className="mt-2 font-display text-3xl font-bold text-accent-text">
+              {stats.unreadMessages}
+            </p>
           </div>
         </div>
 
-        {/* Navigation Tabs + Add Project CTA */}
+        {/* Tab Navigation + Add Project CTA */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-1.5 rounded-lg border border-slate-800 bg-[#0B0F1A] p-1">
-            {(
-              [
-                { id: 'projects', label: `Projects (${projects.length})`, icon: FolderGit2 },
-                { id: 'skills', label: `Skills (${skillCategories.items.length})`, icon: Code2 },
-                {
-                  id: 'experience',
-                  label: `Experience (${experiences.items.length})`,
-                  icon: Briefcase,
-                },
-                {
-                  id: 'education',
-                  label: `Education (${educationList.items.length})`,
-                  icon: GraduationCap,
-                },
-                { id: 'profile', label: 'About & Media', icon: UserCog },
-                { id: 'messages', label: 'Inbox', icon: Mail },
-              ] as const
-            ).map((tab) => {
+          <div
+            role="tablist"
+            aria-label="Admin sections"
+            className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-line bg-card p-1"
+          >
+            {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[#2F6BFF] text-white'
-                      : 'text-slate-300 hover:bg-[#101626] hover:text-white'
+                      ? 'bg-accent-btn text-white'
+                      : 'text-muted hover:bg-elevated hover:text-ink'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{tab.label}</span>
-                  {tab.id === 'messages' && stats.unreadMessages > 0 && (
-                    <span className="rounded-full bg-cyan-400/20 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                  {tab.id === 'messages' && stats.unreadMessages > 0 ? (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-accent/15 text-accent-text'
+                      }`}
+                    >
                       {stats.unreadMessages}
                     </span>
-                  )}
+                  ) : null}
                 </button>
               );
             })}
           </div>
 
-          {activeTab === 'projects' && (
+          {activeTab === 'projects' ? (
             <button
               type="button"
               onClick={() => {
                 setEditingProject(null);
                 setFormOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-md bg-[#2F6BFF] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2458db]"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent-btn px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-btn-hover"
             >
               <Plus className="h-4 w-4" />
-              Add New Project
+              <span>Add New Project</span>
             </button>
-          )}
+          ) : null}
         </div>
 
         <div className="mt-6">
-          {activeTab === 'skills' && (
+          {activeTab === 'skills' ? (
             <SkillsManagerPanel
               items={skillCategories.items}
               loading={skillCategories.loading}
               error={skillCategories.error}
               onCreate={skillCategories.createItem}
               onUpdate={skillCategories.updateItem}
-              onDelete={skillCategories.deleteItem}
+              onRequestDelete={(item) =>
+                requestDelete({
+                  title: 'Delete Skill Category',
+                  itemName: item.title,
+                  description: 'This removes the category and its skills from Supabase.',
+                  confirmLabel: 'Delete Category',
+                  onConfirm: async () => {
+                    await skillCategories.deleteItem(item.id);
+                    showToast('Skill category deleted.');
+                  },
+                })
+              }
               onReorder={skillCategories.reorderItem}
               onToggleStatus={skillCategories.toggleStatus}
               onToast={showToast}
             />
-          )}
+          ) : null}
 
-          {activeTab === 'experience' && (
+          {activeTab === 'experience' ? (
             <ExperienceManagerPanel
               items={experiences.items}
               loading={experiences.loading}
               error={experiences.error}
               onCreate={experiences.createItem}
               onUpdate={experiences.updateItem}
-              onDelete={experiences.deleteItem}
+              onRequestDelete={(item) =>
+                requestDelete({
+                  title: 'Delete Experience',
+                  itemName: `${item.role} at ${item.organization}`,
+                  description: 'This removes the entry from Supabase and your public timeline.',
+                  confirmLabel: 'Delete Experience',
+                  onConfirm: async () => {
+                    await experiences.deleteItem(item.id);
+                    showToast('Experience deleted.');
+                  },
+                })
+              }
               onReorder={experiences.reorderItem}
               onToggleStatus={experiences.toggleStatus}
               onToast={showToast}
             />
-          )}
+          ) : null}
 
-          {activeTab === 'education' && (
+          {activeTab === 'education' ? (
             <EducationManagerPanel
               items={educationList.items}
               loading={educationList.loading}
               error={educationList.error}
               onCreate={educationList.createItem}
               onUpdate={educationList.updateItem}
-              onDelete={educationList.deleteItem}
+              onRequestDelete={(item) =>
+                requestDelete({
+                  title: 'Delete Education',
+                  itemName: item.degree,
+                  description: 'This removes the entry from Supabase and your public timeline.',
+                  confirmLabel: 'Delete Education',
+                  onConfirm: async () => {
+                    await educationList.deleteItem(item.id);
+                    showToast('Education entry deleted.');
+                  },
+                })
+              }
               onReorder={educationList.reorderItem}
               onToggleStatus={educationList.toggleStatus}
               onToast={showToast}
             />
-          )}
+          ) : null}
 
-          {activeTab === 'profile' && (
+          {activeTab === 'profile' ? (
             <ProfileEditorPanel
               key={profile.email + profile.roleTitle + profileStatus}
               profile={profile}
@@ -442,9 +529,9 @@ export function AdminDashboard() {
                 showToast('About text, portraits, and resume saved.');
               }}
             />
-          )}
+          ) : null}
 
-          {activeTab === 'messages' && (
+          {activeTab === 'messages' ? (
             <MessagesPanel
               messages={messages}
               loading={messagesLoading}
@@ -453,20 +540,24 @@ export function AdminDashboard() {
               onToggleRead={handleToggleMessageRead}
               onDelete={handleDeleteMessage}
             />
-          )}
+          ) : null}
 
-          {activeTab === 'projects' && (
-            <div className="space-y-5">
+          {activeTab === 'projects' ? (
+            <div className="space-y-6">
               {/* Search & Filter Controls */}
-              <div className="surface-card flex flex-col gap-4 rounded-lg p-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="bento-card flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search projects by title, description, or technology..."
-                    className="w-full rounded-md border border-slate-800 bg-[#07090F] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 focus:border-[#2F6BFF] focus:outline-none"
+                    aria-label="Search admin projects"
+                    className="w-full rounded-xl border border-line bg-elevated py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   />
                 </div>
 
@@ -477,21 +568,27 @@ export function AdminDashboard() {
                     onChange={(e) =>
                       setStatusFilter(e.target.value as 'all' | 'published' | 'draft')
                     }
-                    className="rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                    className="rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   >
-                    <option value="all">All Statuses</option>
-                    <option value="published">Published Only</option>
-                    <option value="draft">Drafts Only</option>
+                    <option value="all" className="bg-card text-ink">
+                      All Statuses
+                    </option>
+                    <option value="published" className="bg-card text-ink">
+                      Published Only
+                    </option>
+                    <option value="draft" className="bg-card text-ink">
+                      Drafts Only
+                    </option>
                   </select>
 
                   <select
                     aria-label="Filter by category"
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="rounded-md border border-slate-800 bg-[#07090F] px-3.5 py-2.5 text-sm text-white focus:border-[#2F6BFF] focus:outline-none"
+                    className="rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   >
                     {categories.map((cat) => (
-                      <option key={cat} value={cat}>
+                      <option key={cat} value={cat} className="bg-card text-ink">
                         {cat === 'All' ? 'All Categories' : cat}
                       </option>
                     ))}
@@ -500,51 +597,58 @@ export function AdminDashboard() {
               </div>
 
               {/* Projects Management Table */}
-              <div className="surface-card overflow-hidden rounded-lg">
+              <div className="bento-card overflow-hidden">
                 {loading ? (
-                  <div className="p-12 text-center text-sm text-slate-400">
-                    Loading projects from Supabase...
+                  <div className="space-y-4 p-6" aria-busy="true">
+                    <span className="sr-only">Loading projects from Supabase...</span>
+                    {[1, 2, 3].map((row) => (
+                      <div key={row} className="skeleton-shimmer h-16 w-full rounded-xl" />
+                    ))}
                   </div>
                 ) : error ? (
                   <div className="p-8 text-center">
-                    <p className="text-sm text-rose-300">{error}</p>
+                    <p className="text-sm font-medium text-rose-700 dark:text-rose-300">{error}</p>
                     <button
                       type="button"
                       onClick={refetch}
-                      className="mt-4 rounded-md bg-[#2F6BFF] px-4 py-2 text-xs font-semibold text-white"
+                      className="mt-4 rounded-xl bg-accent-btn px-4 py-2 text-xs font-semibold text-white hover:bg-accent-btn-hover"
                     >
                       Retry
                     </button>
                   </div>
                 ) : filteredProjects.length === 0 ? (
                   <div className="p-12 text-center">
-                    <FolderGit2 className="mx-auto h-10 w-10 text-slate-500" />
-                    <h3 className="mt-3 text-base font-semibold text-white">
+                    <FolderGit2 className="mx-auto h-10 w-10 text-muted" />
+                    <h3 className="mt-3 font-display text-base font-bold text-ink">
                       {projects.length === 0
                         ? 'No projects added yet'
                         : 'No projects match your current filters'}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-400">
+                    <p className="mt-1 text-sm text-muted">
                       {projects.length === 0
-                        ? 'Click "Add New Project" or import your 3 resume projects into Supabase.'
+                        ? `Click "Add New Project" or import the ${RESUME_PROJECTS_SEED.length} starter projects into Supabase.`
                         : 'Try clearing the search bar or changing the status/category filters.'}
                     </p>
-                    {projects.length === 0 && (
+                    {projects.length === 0 ? (
                       <button
                         type="button"
                         disabled={importingSeed}
-                        onClick={handleImportResumeProjects}
-                        className="mt-5 inline-flex items-center gap-2 rounded-md border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-5 py-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-[#2F6BFF]/25 disabled:opacity-60"
+                        onClick={handleImportSeedProjects}
+                        className="mt-5 inline-flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-5 py-2.5 text-xs font-semibold text-accent-text transition-colors hover:bg-accent/20 disabled:opacity-60"
                       >
-                        <Sparkles className="h-4 w-4 text-cyan-300" />
-                        {importingSeed ? 'Importing...' : 'Import 3 Resume Projects to Supabase'}
+                        <Sparkles className="h-4 w-4" />
+                        <span>
+                          {importingSeed
+                            ? 'Importing...'
+                            : `Import ${RESUME_PROJECTS_SEED.length} Starter Projects to Supabase`}
+                        </span>
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[900px] text-left text-sm">
-                      <thead className="border-b border-slate-800 bg-[#07090F] font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                      <thead className="border-b border-line bg-elevated/70 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                         <tr>
                           <th className="px-4 py-4">Order</th>
                           <th className="px-4 py-4">Project</th>
@@ -556,9 +660,12 @@ export function AdminDashboard() {
                           <th className="px-5 py-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/80">
+                      <tbody className="divide-y divide-line">
                         {filteredProjects.map((project, idx) => (
-                          <tr key={project.id} className="transition-colors hover:bg-[#101626]">
+                          <tr
+                            key={project.id}
+                            className="transition-colors hover:bg-elevated/50"
+                          >
                             <td className="px-4 py-4">
                               <div className="flex items-center gap-1">
                                 <button
@@ -571,7 +678,7 @@ export function AdminDashboard() {
                                       ? 'Move up'
                                       : 'Clear search/filters to reorder'
                                   }
-                                  className="rounded border border-slate-800 bg-[#07090F] p-1 text-slate-300 hover:border-[#2F6BFF] disabled:cursor-not-allowed disabled:opacity-35"
+                                  className="rounded-lg border border-line bg-card p-1 text-ink-body hover:border-accent/60 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-35"
                                 >
                                   <ArrowUp className="h-3.5 w-3.5" />
                                 </button>
@@ -587,7 +694,7 @@ export function AdminDashboard() {
                                       ? 'Move down'
                                       : 'Clear search/filters to reorder'
                                   }
-                                  className="rounded border border-slate-800 bg-[#07090F] p-1 text-slate-300 hover:border-[#2F6BFF] disabled:cursor-not-allowed disabled:opacity-35"
+                                  className="rounded-lg border border-line bg-card p-1 text-ink-body hover:border-accent/60 hover:text-accent-text disabled:cursor-not-allowed disabled:opacity-35"
                                 >
                                   <ArrowDown className="h-3.5 w-3.5" />
                                 </button>
@@ -595,23 +702,22 @@ export function AdminDashboard() {
                             </td>
 
                             <td className="px-4 py-4">
-                              <div className="flex items-center gap-3.5">
+                              <div className="flex items-center gap-3">
                                 {project.thumbnail_url ? (
                                   <img
                                     src={project.thumbnail_url}
                                     alt={project.title}
-                                    className="h-12 w-20 shrink-0 rounded border border-slate-800 object-cover"
+                                    loading="lazy"
+                                    className="h-12 w-20 shrink-0 rounded-lg border border-line object-cover"
                                   />
                                 ) : (
-                                  <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded border border-slate-800 bg-[#07090F] text-slate-600">
+                                  <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded-lg border border-line bg-elevated text-muted">
                                     <FolderGit2 className="h-5 w-5" />
                                   </div>
                                 )}
                                 <div className="min-w-0 max-w-xs">
-                                  <p className="truncate font-semibold text-[#F6F4EF]">
-                                    {project.title}
-                                  </p>
-                                  <p className="truncate text-xs text-slate-400">
+                                  <p className="truncate font-semibold text-ink">{project.title}</p>
+                                  <p className="truncate text-xs text-muted">
                                     {project.description}
                                   </p>
                                 </div>
@@ -619,7 +725,7 @@ export function AdminDashboard() {
                             </td>
 
                             <td className="px-4 py-4">
-                              <span className="rounded border border-slate-800 bg-[#07090F] px-2.5 py-1 font-mono text-xs text-cyan-300">
+                              <span className="rounded-lg border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent-text">
                                 {project.category}
                               </span>
                             </td>
@@ -629,20 +735,20 @@ export function AdminDashboard() {
                                 {project.technologies.slice(0, 3).map((tech) => (
                                   <span
                                     key={tech}
-                                    className="rounded border border-slate-800 bg-[#07090F] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                                    className="rounded-md border border-line bg-elevated px-2 py-0.5 font-mono text-[11px] text-ink-body"
                                   >
                                     {tech}
                                   </span>
                                 ))}
-                                {project.technologies.length > 3 && (
-                                  <span className="text-[11px] text-slate-400">
+                                {project.technologies.length > 3 ? (
+                                  <span className="font-mono text-[11px] text-muted">
                                     +{project.technologies.length - 3}
                                   </span>
-                                )}
+                                ) : null}
                               </div>
                             </td>
 
-                            <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-slate-300">
+                            <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-muted">
                               {formatDisplayDate(project.completion_date)}
                             </td>
 
@@ -652,10 +758,10 @@ export function AdminDashboard() {
                                 disabled={togglingId === project.id}
                                 onClick={() => handleToggleStatus(project)}
                                 title="Click to toggle Published / Draft"
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-60 ${
                                   project.status === 'published'
-                                    ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                                    : 'border-amber-500/35 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
+                                    ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'
+                                    : 'border-amber-500/35 bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-300'
                                 }`}
                               >
                                 {project.status === 'published' ? (
@@ -669,31 +775,31 @@ export function AdminDashboard() {
 
                             <td className="px-4 py-4">
                               <div className="flex items-center gap-2">
-                                {project.github_url && (
+                                {project.github_url ? (
                                   <a
                                     href={project.github_url}
                                     target="_blank"
                                     rel="noreferrer"
                                     aria-label="GitHub repository"
-                                    className="rounded border border-slate-800 bg-[#07090F] p-1.5 text-slate-300 hover:border-[#2F6BFF] hover:text-white"
+                                    className="rounded-lg border border-line bg-elevated p-1.5 text-ink-body hover:border-accent/60 hover:text-accent-text"
                                   >
                                     <GitHubIcon className="h-3.5 w-3.5" />
                                   </a>
-                                )}
-                                {project.live_url && (
+                                ) : null}
+                                {project.live_url ? (
                                   <a
                                     href={project.live_url}
                                     target="_blank"
                                     rel="noreferrer"
                                     aria-label="Live URL"
-                                    className="rounded border border-slate-800 bg-[#07090F] p-1.5 text-cyan-300 hover:border-[#2F6BFF] hover:text-white"
+                                    className="rounded-lg border border-line bg-elevated p-1.5 text-accent-text hover:border-accent/60"
                                   >
                                     <ExternalLink className="h-3.5 w-3.5" />
                                   </a>
-                                )}
-                                {!project.github_url && !project.live_url && (
-                                  <span className="text-xs text-slate-500">—</span>
-                                )}
+                                ) : null}
+                                {!project.github_url && !project.live_url ? (
+                                  <span className="text-xs text-muted">—</span>
+                                ) : null}
                               </div>
                             </td>
 
@@ -706,22 +812,31 @@ export function AdminDashboard() {
                                     setFormOpen(true);
                                   }}
                                   aria-label={`Edit ${project.title}`}
-                                  className="inline-flex items-center gap-1 rounded border border-slate-800 bg-[#07090F] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#2F6BFF] hover:text-white"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent-text"
                                 >
-                                  <Pencil className="h-3.5 w-3.5 text-[#2F6BFF]" />
-                                  Edit
+                                  <Pencil className="h-3.5 w-3.5 text-accent-text" />
+                                  <span>Edit</span>
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    setDeleteError(null);
-                                    setProjectToDelete(project);
-                                  }}
+                                  onClick={() =>
+                                    requestDelete({
+                                      title: 'Delete Project',
+                                      itemName: project.title,
+                                      description:
+                                        'This removes it from Supabase and your public portfolio immediately.',
+                                      confirmLabel: 'Delete Project',
+                                      onConfirm: async () => {
+                                        await deleteProject(project);
+                                        showToast(`Deleted "${project.title}".`);
+                                      },
+                                    })
+                                  }
                                   aria-label={`Delete ${project.title}`}
-                                  className="inline-flex items-center gap-1 rounded border border-rose-500/25 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/20 dark:text-rose-300"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
-                                  Delete
+                                  <span>Delete</span>
                                 </button>
                               </div>
                             </td>
@@ -733,7 +848,7 @@ export function AdminDashboard() {
                 )}
               </div>
             </div>
-          )}
+          ) : null}
         </div>
       </main>
 
@@ -750,14 +865,20 @@ export function AdminDashboard() {
       />
 
       <DeleteConfirmModal
-        project={projectToDelete}
+        open={Boolean(pendingDelete)}
+        title={pendingDelete?.title}
+        itemName={pendingDelete?.itemName ?? ''}
+        description={pendingDelete?.description}
+        confirmLabel={pendingDelete?.confirmLabel}
         deleting={deleting}
         error={deleteError}
         onCancel={() => {
-          if (!deleting) setProjectToDelete(null);
+          if (!deleting) setPendingDelete(null);
         }}
         onConfirm={handleConfirmDelete}
       />
+
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }

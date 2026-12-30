@@ -66,7 +66,7 @@ export const PROFILE_CONFIG: ProfileConfig = {
       role: 'Quality Analyst',
       organization: 'Sanjeev Auto-Parts Manufacturers',
       location: 'Maharashtra',
-      period: 'Dates editable in admin',
+      period: 'Previous experience',
       highlights: [
         'Applied structured quality checks, root-cause analysis, and operational record tracking.',
       ],
@@ -125,29 +125,13 @@ export const PROFILE_CONFIG: ProfileConfig = {
       institution: 'Anuradha College of Engineering and Technology, Chikhli',
       period: 'June 2022 – May 2026',
       location: 'Chikhli',
-      highlights: ['CGPA: 8.0'],
+      highlights: ['CGPA: 8.0/10'],
     },
   ],
   certifications: [],
 };
 
 export const RESUME_PROJECTS_SEED: ProjectFormInput[] = [
-  {
-    title: 'Legacy Data Migration to Azure Data Platform',
-    description:
-      'Developed a Python-based ETL pipeline to extract and transform data from 9 MySQL tables in the Olist e-commerce dataset into Bronze, Silver, and Gold Parquet layers with deduplication and validation checks. Designed a target Azure architecture incorporating Azure Data Lake Storage, Azure Data Factory, and Databricks (not deployed).',
-    key_finding:
-      'Created 4 analytical datasets for order-item, monthly sales, product, and customer analysis across Bronze, Silver, and Gold Parquet layers.',
-    category: 'ETL & Data Engineering',
-    technologies: ['Python', 'MySQL', 'Pandas', 'Parquet'],
-    github_url: 'https://github.com/AtulCoder09/olist-ecommerce-azure-data-platform',
-    live_url: '',
-    thumbnail_url: '',
-    screenshots: [],
-    completion_date: '2026-11-15',
-    sort_order: 0,
-    status: 'published',
-  },
   {
     title: 'HR Workforce & Attrition Analytics – Proxima Business Services',
     description:
@@ -161,7 +145,7 @@ export const RESUME_PROJECTS_SEED: ProjectFormInput[] = [
     thumbnail_url: '',
     screenshots: [],
     completion_date: '2026-10-15',
-    sort_order: 1,
+    sort_order: 0,
     status: 'published',
   },
   {
@@ -177,7 +161,68 @@ export const RESUME_PROJECTS_SEED: ProjectFormInput[] = [
     thumbnail_url: '',
     screenshots: [],
     completion_date: '2026-09-15',
+    sort_order: 1,
+    status: 'published',
+  },
+  {
+    title: 'Legacy Data Migration to Azure Data Platform',
+    description:
+      'Developed a Python-based ETL pipeline to extract and transform data from 9 MySQL tables in the Olist e-commerce dataset into Bronze, Silver, and Gold Parquet layers with deduplication and validation checks. Designed a target Azure architecture incorporating Azure Data Lake Storage, Azure Data Factory, and Databricks (not deployed).',
+    key_finding:
+      'Created 4 analytical datasets for order-item, monthly sales, product, and customer analysis across Bronze, Silver, and Gold Parquet layers.',
+    category: 'ETL & Data Engineering',
+    technologies: ['Python', 'MySQL', 'Pandas', 'Parquet'],
+    github_url: 'https://github.com/AtulCoder09/olist-ecommerce-azure-data-platform',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '2026-11-15',
     sort_order: 2,
+    status: 'published',
+  },
+  {
+    title: 'SolidGuard-AI',
+    description:
+      'Industrial IoT project for real-time telemetry.',
+    key_finding: '',
+    category: 'IoT & AI',
+    technologies: ['Industrial IoT', 'Real-time Telemetry'],
+    github_url: 'https://github.com/AtulCoder09/SolidGuard-AI',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '',
+    sort_order: 3,
+    status: 'published',
+  },
+  {
+    title: 'IoT Air Quality Index (AQI) Monitoring System',
+    description:
+      'ESP32-based Air Quality Index monitor built with FastAPI and Next.js.',
+    key_finding: '',
+    category: 'IoT & AI',
+    technologies: ['ESP32', 'FastAPI', 'Next.js'],
+    github_url: 'https://github.com/AtulCoder09/IoT-AQI-Monitoring-System',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '',
+    sort_order: 4,
+    status: 'published',
+  },
+  {
+    title: 'Stress Detection AI',
+    description:
+      'Machine learning model for stress detection.',
+    key_finding: '',
+    category: 'IoT & AI',
+    technologies: ['Machine Learning', 'Python'],
+    github_url: 'https://github.com/AtulCoder09/stress-detection-ai',
+    live_url: '',
+    thumbnail_url: '',
+    screenshots: [],
+    completion_date: '',
+    sort_order: 5,
     status: 'published',
   },
 ];

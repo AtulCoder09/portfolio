@@ -6,23 +6,60 @@
     <title>Atul Kankal — Data Analyst | Aspiring Data Scientist | AI &amp; ML</title>
     <meta
       name="description"
-      content="Portfolio of Atul Kankal — Data Analyst, Aspiring Data Scientist, and AI & Machine Learning Enthusiast. Turning Data Into Meaningful Decisions."
+      content="Portfolio of Atul Kankal — Data Analyst based in Pune, India. Explore SQL data modelling, Python ETL pipelines, Power BI & Tableau dashboards, and IoT & AI builds."
     />
     <meta property="og:title" content="Atul Kankal — Turning Data Into Meaningful Decisions" />
     <meta
       property="og:description"
-      content="Data Analyst, Aspiring Data Scientist &amp; AI/ML Enthusiast (2026 Engineering Graduate). Explore SQL, Python, BI, and Machine Learning work."
+      content="Data Analyst, BI Developer &amp; Aspiring Data Scientist (B.E. 2026). Explore SQL, Python, Power BI, Tableau, ETL, and IoT &amp; AI projects."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#07090F" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atul Kankal — Data Analyst Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Atul Kankal — Data Analyst Portfolio" />
+    <meta
+      name="twitter:description"
+      content="SQL data modelling, Python ETL pipelines, Power BI &amp; Tableau dashboards, and IoT &amp; AI projects."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ak-theme');
+          var isLight = stored === 'light';
+          var root = document.documentElement;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (isLight) {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+            if (meta) meta.setAttribute('content', '#FAFAFA');
+          } else {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+            if (meta) meta.setAttribute('content', '#0A0A0A');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64x64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="shortcut icon" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#07090F] text-[#F6F4EF] antialiased selection:bg-[#2F6BFF]/30 selection:text-cyan-200">
+  <body class="bg-canvas text-ink-body antialiased selection:bg-[#8B5CF6]/30 selection:text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

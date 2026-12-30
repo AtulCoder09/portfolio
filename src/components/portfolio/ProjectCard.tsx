@@ -1,44 +1,71 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Images } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Images, Star } from 'lucide-react';
 import type { Project } from '../../types/portfolio';
 import { GitHubIcon } from '../ui/BrandIcons';
+import { SpotlightCard } from '../ui/SpotlightCard';
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  featured?: boolean;
+  showFeaturedBadge?: boolean;
+  wide?: boolean;
   onSelect: (project: Project) => void;
 }
 
-export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  featured = false,
+  showFeaturedBadge = false,
+  wide = false,
+  onSelect,
+}: ProjectCardProps) {
   const previewImage = project.thumbnail_url || project.screenshots[0] || null;
   const codeNumber = String(index + 1).padStart(2, '0');
   const keyFinding = project.key_finding?.trim() || null;
 
   return (
-    <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="surface-card group flex min-w-0 flex-col overflow-hidden rounded-lg transition-[border-color,box-shadow] duration-300 hover:border-[#2F6BFF]/55 hover:shadow-[0_14px_32px_-12px_rgba(47,107,255,0.28)]"
+    <SpotlightCard
+      as="article"
+      spotlight
+      tilt
+      reveal
+      delay={Math.min(index, 5) * 0.05}
+      className={`group flex min-w-0 flex-col overflow-hidden ${
+        featured ? 'lg:col-span-3 lg:flex-row' : wide ? 'lg:col-span-2' : ''
+      }`}
     >
-      {/* Image or Clean Placeholder */}
+      {/* Visual Preview */}
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className="relative aspect-[16/9] w-full overflow-hidden bg-[#07090F] text-left focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]"
+        aria-label={`Open details for ${project.title}`}
+        className={`relative z-10 aspect-[16/9] w-full overflow-hidden bg-elevated text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+          featured
+            ? 'lg:aspect-auto lg:min-h-[20rem] lg:w-1/2 lg:shrink-0'
+            : wide
+              ? 'lg:aspect-[21/9]'
+              : ''
+        }`}
       >
         {previewImage ? (
           <img
             src={previewImage}
             alt={project.title}
+            width={800}
+            height={450}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none"
           />
         ) : (
-          <div className="relative flex h-full w-full items-center justify-center bg-[#07090F] p-6 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+          <div className="relative flex h-full w-full items-center justify-center bg-elevated p-6 transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none">
             <svg
               viewBox="0 0 360 180"
               aria-hidden="true"
-              className="h-full w-full max-w-xs opacity-75"
+              className={`h-full w-full opacity-90 ${
+                featured || wide ? 'max-w-md' : 'max-w-xs'
+              }`}
             >
               <defs>
                 <pattern
@@ -50,117 +77,145 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
                   <path
                     d="M 24 0 L 0 0 0 24"
                     fill="none"
-                    stroke="rgba(148,163,184,0.08)"
+                    stroke="currentColor"
+                    strokeOpacity="0.08"
                     strokeWidth="1"
                   />
                 </pattern>
               </defs>
-              <rect width="360" height="180" fill={`url(#grid-${project.id})`} />
+              <rect
+                width="360"
+                height="180"
+                fill={`url(#grid-${project.id})`}
+                className="text-ink"
+              />
               <polyline
                 points="24,140 92,102 158,118 228,64 286,78 336,36"
                 fill="none"
-                stroke="#2F6BFF"
-                strokeWidth="2"
+                stroke="#8B5CF6"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
-              <circle cx="92" cy="102" r="3.5" fill="#22D3EE" />
-              <circle cx="228" cy="64" r="3.5" fill="#22D3EE" />
-              <circle cx="336" cy="36" r="4.5" fill="#F6F4EF" stroke="#2F6BFF" strokeWidth="2" />
+              <circle cx="92" cy="102" r="4" fill="#8B5CF6" />
+              <circle cx="228" cy="64" r="4" fill="#8B5CF6" />
+              <circle
+                cx="336"
+                cy="36"
+                r="5"
+                fill="var(--bg-card)"
+                stroke="#8B5CF6"
+                strokeWidth="2.5"
+              />
             </svg>
           </div>
         )}
 
-        <div className="absolute left-3 top-3">
-          <span className="rounded border border-slate-700 bg-[#07090F]/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#22D3EE]">
+        <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+          <span className="rounded-lg border border-line-strong bg-card/90 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-accent-text backdrop-blur-sm">
             {codeNumber} / {project.category}
           </span>
+          {showFeaturedBadge ? (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-text backdrop-blur-sm">
+              <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+              Featured
+            </span>
+          ) : null}
         </div>
 
-        {project.screenshots.length > 0 && (
-          <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded border border-slate-700 bg-[#07090F]/90 px-2 py-0.5 font-mono text-[11px] text-slate-200">
-            <Images className="h-3 w-3 text-[#22D3EE]" />
+        {project.screenshots.length > 0 ? (
+          <div className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-lg border border-line-strong bg-card/90 px-2 py-1 font-mono text-[11px] text-ink backdrop-blur-sm">
+            <Images className="h-3 w-3 text-accent-text" aria-hidden="true" />
             <span>{project.screenshots.length}</span>
           </div>
-        )}
+        ) : null}
       </button>
 
       {/* Content */}
-      <div className="flex min-w-0 flex-1 flex-col justify-between border-t border-slate-800/90 p-5">
+      <div
+        className={`relative z-10 flex min-w-0 flex-1 flex-col justify-between border-t border-line p-6 ${
+          featured ? 'lg:border-l lg:border-t-0 lg:p-8' : ''
+        }`}
+      >
         <div className="min-w-0">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="block w-full text-left"
+            className="block w-full rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <h3 className="text-lg font-bold tracking-tight text-[#F6F4EF] transition-colors group-hover:text-[#22D3EE]">
+            <h3
+              className={`font-display font-bold tracking-tight text-ink transition-colors group-hover:text-accent-text ${
+                featured ? 'text-xl sm:text-2xl' : 'text-lg'
+              }`}
+            >
               {project.title}
             </h3>
           </button>
 
-          {/* Tools */}
-          {project.technologies.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.technologies.length > 0 ? (
+            <div className="mt-4 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded border border-slate-800 bg-[#07090F] px-2 py-0.5 font-mono text-[11px] text-slate-200"
+                  className="rounded-lg border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink-body"
                 >
                   {tech}
                 </span>
               ))}
             </div>
-          )}
+          ) : null}
 
-          {/* Summary */}
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted">
+            {project.description}
+          </p>
 
-          {/* Key Finding */}
-          {keyFinding && (
-            <div className="mt-3.5 rounded-md border border-slate-800 bg-[#07090F] p-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#22D3EE]">
+          {keyFinding ? (
+            <div className="mt-4 rounded-xl border border-line bg-elevated p-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-text">
                 Key Finding
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-200">{keyFinding}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink sm:text-sm">{keyFinding}</p>
             </div>
-          )}
+          ) : null}
         </div>
 
-        {/* Links */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3.5">
+        {/* Footer links */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
           <div className="flex items-center gap-4">
-            {project.github_url && (
+            {project.github_url ? (
               <a
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-[#22D3EE]"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-body transition-colors hover:text-accent-text"
               >
-                <GitHubIcon className="h-3.5 w-3.5 text-[#2F6BFF]" />
-                GitHub
+                <GitHubIcon className="h-3.5 w-3.5 text-accent-text" />
+                <span>GitHub</span>
               </a>
-            )}
-            {project.live_url && (
+            ) : null}
+            {project.live_url ? (
               <a
                 href={project.live_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-[#22D3EE] transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-text transition-colors hover:underline"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Live
+                <span>Live</span>
               </a>
-            )}
+            ) : null}
           </div>
 
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#22D3EE] transition-colors hover:text-white"
+            className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent-text transition-colors hover:underline"
           >
-            Details
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span>Details</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
         </div>
       </div>
-    </motion.article>
+    </SpotlightCard>
   );
 }
